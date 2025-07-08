@@ -1,0 +1,1 @@
+CREATE DATABASE IF NOT EXISTS ey_social_network_db;

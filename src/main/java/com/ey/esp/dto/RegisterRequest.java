@@ -4,19 +4,49 @@ import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
 public class RegisterRequest {
 
+	@NotBlank(message = "Username is required")
+	@Size(min = 3, max = 20, message = "Username must be between 3 and 20 characters")
 	private String username;
-	private String firstName;
-	private String lastName;
-	private String bio;
-	private String email;
-	private String password;
 	
+	@Size(max = 15, message = "First name must be under 15 characters")
+	private String firstName;
+	
+	@Size(max = 15, message = "Last name must be under 15 characters")
+	private String lastName;
+	
+	@Size(max = 300, message = "Bio must be under 300 characters")
+	private String bio;
+	
+	@NotBlank(message = "Email is required")
+	@Email(message = "Invalid email format")	
+	private String email;
+	
+	@NotBlank(message = "Password is required")
+	@Pattern(
+		    regexp = "^(?=.*[0-9]).{8,}$",
+		    message = "Password must be at least 8 characters long and include at least one number"
+		)
+	private String password;	
+	
+	@NotNull(message = "Birthdate is required")
+    @Past(message = "Birthdate must be in the past")
 	@JsonFormat(pattern = "yyyy-MM-dd")
 	private LocalDate birthdate;
+	
 	private String address;
+	
+	@Pattern(regexp = "^\\+?[0-9 ]{7,20}$", message = "Invalid phone number")
 	private String phoneNumber;
+	
 	
 	public String getUsername() {
 		return username;

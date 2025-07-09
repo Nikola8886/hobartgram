@@ -56,4 +56,9 @@ public class UserServiceImpl implements UserService {
 	    userRepository.save(user);
 	    return ResponseEntity.ok("Registered successfully");
 	}
+
+	@Override
+	public ResponseEntity<String> logoutUser() {
+		return ResponseEntity.ok("Logged out successfully");
+	}
 }

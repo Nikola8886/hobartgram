@@ -12,4 +12,5 @@ public interface UserService {
 	
 	public ResponseEntity<String> logInUser(LoginRequest loginRequest);
 	public ResponseEntity<String> registerUser(RegisterRequest registerRequest);
+	public ResponseEntity<String> logoutUser();
 }

@@ -1,9 +1,13 @@
 package com.ey.esp.controller;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,6 +17,8 @@ import com.ey.esp.dto.LoginRequest;
 import com.ey.esp.dto.RegisterRequest;
 import com.ey.esp.entity.User;
 import com.ey.esp.service.UserService;
+
+import jakarta.validation.Valid;
 
 @RestController
 public class UserController {
@@ -31,7 +37,19 @@ public class UserController {
 	}
 	
 	@PostMapping("/register")
-	public ResponseEntity<String> register(@RequestBody RegisterRequest request) {
+	public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request, BindingResult result) {
+		if (result.hasErrors()) {
+			List<String> errors = result.getAllErrors().stream()
+	                .map(ObjectError::getDefaultMessage)
+	                .collect(Collectors.toList());
+			return ResponseEntity.badRequest().body(errors);
+		}
+		
 		return userService.registerUser(request);
+	}
+	
+	@PostMapping("/logout")
+	public ResponseEntity<String> logout() {
+		return userService.logoutUser();
 	}
 }

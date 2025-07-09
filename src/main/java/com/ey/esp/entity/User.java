@@ -17,8 +17,8 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-	@Column(name="user_name", nullable = false, unique = true)
-	private String userName;
+	@Column(name="username", nullable = false, unique = true)
+	private String username;
 	
     @Column(name="first_name")
     private String firstName;
@@ -48,11 +48,11 @@ public class User {
     	
     }
 
-	public User(int id, String userName, String firstName, String lastName, String bio, String email, String password,
+	public User(int id, String username, String firstName, String lastName, String bio, String email, String password,
 			LocalDate birtdate, String address, String phoneNumber) {
 		super();
 		this.id = id;
-		this.userName = userName;
+		this.username = username;
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.bio = bio;
@@ -71,12 +71,12 @@ public class User {
 		this.id = id;
 	}
 
-	public String getUserName() {
-		return userName;
+	public String getUsername() {
+		return username;
 	}
 
-	public void setUserName(String userName) {
-		this.userName = userName;
+	public void setUsername(String username) {
+		this.username = username;
 	}
 
 	public String getFirstName() {
@@ -145,7 +145,7 @@ public class User {
 
 	@Override
 	public String toString() {
-		return "User [id=" + id + ", userName=" + userName + ", firstName=" + firstName + ", lastName=" + lastName
+		return "User [id=" + id + ", username=" + username + ", firstName=" + firstName + ", lastName=" + lastName
 				+ ", bio=" + bio + ", email=" + email + ", password=" + password + ", birtdate=" + birtdate
 				+ ", address=" + address + ", phoneNumber=" + phoneNumber + "]";
 	}     

@@ -8,6 +8,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 
 @Entity
 @Table(name="users")
@@ -35,8 +37,9 @@ public class User {
     @Column(name="password")
     private String password;
     
+    @Temporal(TemporalType.DATE)
     @Column(name="birthdate")
-    private LocalDate birtdate;
+    private LocalDate birthdate;
     
     @Column(name="address")
     private String address;
@@ -49,7 +52,7 @@ public class User {
     }
 
 	public User(int id, String username, String firstName, String lastName, String bio, String email, String password,
-			LocalDate birtdate, String address, String phoneNumber) {
+			LocalDate birthdate, String address, String phoneNumber) {
 		super();
 		this.id = id;
 		this.username = username;
@@ -58,7 +61,7 @@ public class User {
 		this.bio = bio;
 		this.email = email;
 		this.password = password;
-		this.birtdate = birtdate;
+		this.birthdate = birthdate;
 		this.address = address;
 		this.phoneNumber = phoneNumber;
 	}
@@ -119,12 +122,12 @@ public class User {
 		this.password = password;
 	}
 
-	public LocalDate getBirtdate() {
-		return birtdate;
+	public LocalDate getBirthdate() {
+		return birthdate;
 	}
 
-	public void setBirtdate(LocalDate birtdate) {
-		this.birtdate = birtdate;
+	public void setBirthdate(LocalDate birthdate) {
+		this.birthdate = birthdate;
 	}
 
 	public String getAddress() {
@@ -146,7 +149,7 @@ public class User {
 	@Override
 	public String toString() {
 		return "User [id=" + id + ", username=" + username + ", firstName=" + firstName + ", lastName=" + lastName
-				+ ", bio=" + bio + ", email=" + email + ", password=" + password + ", birtdate=" + birtdate
+				+ ", bio=" + bio + ", email=" + email + ", password=" + password + ", birthdate=" + birthdate
 				+ ", address=" + address + ", phoneNumber=" + phoneNumber + "]";
 	}     
 }

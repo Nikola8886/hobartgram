@@ -18,7 +18,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/register", "/login2").permitAll()
+                .requestMatchers("/register", "/log_in").permitAll()
                 .anyRequest().authenticated()
             )
             .csrf(csrf -> csrf.disable())

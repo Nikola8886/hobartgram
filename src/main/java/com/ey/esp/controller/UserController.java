@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ey.esp.dto.LoginRequest;
+import com.ey.esp.dto.RegisterRequest;
 import com.ey.esp.entity.User;
 import com.ey.esp.service.UserService;
 
@@ -24,8 +25,13 @@ public class UserController {
 	}
 	
 	
-	@PostMapping("/login2")
+	@PostMapping("/log_in")
 	public ResponseEntity<String> login(@RequestBody LoginRequest request) {
 		return userService.logInUser(request);
-	} 	
+	}
+	
+	@PostMapping("/register")
+	public ResponseEntity<String> register(@RequestBody RegisterRequest request) {
+		return userService.registerUser(request);
+	}
 }

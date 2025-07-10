@@ -1,0 +1,198 @@
+{
+	"info": {
+		"_postman_id": "d14a3760-a913-457a-8fac-1994e551935d",
+		"name": "EESN - Authentication",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46644727",
+		"_collection_link": "https://dimit-4409601.postman.co/workspace/Dimit's-Workspace~c603ee0d-4ccd-4c9f-85fc-5002420f1e2d/collection/46644727-d14a3760-a913-457a-8fac-1994e551935d?action=share&source=collection_link&creator=46644727"
+	},
+	"item": [
+		{
+			"name": "log_in - unsuccessful - wrong pass",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\" : \"ivannn\",\r\n    \"password\" : \"ivanman8\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/log_in",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"log_in"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "log_in: successful",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\" : \"ivannn\",\r\n    \"password\" : \"ivanman9\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/log_in",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"log_in"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "logout: successful",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/log_out",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"log_out"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "register: weak password",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\" : \"carlitt\",\r\n    \"password\" : \"carliiiAA\",\r\n    \"firstName\" : \"Carl\",\r\n    \"lastName\" : \"Anthony\",\r\n    \"bio\" : \"Farmer\",\r\n    \"email\" : \"carl.anthony@gmail.com\",\r\n    \"birthdate\" : \"1966-01-01\",\r\n    \"address\" : \"LA, California, USA\",\r\n    \"phoneNumber\" : \"+1 3216565656\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "register: no username",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"password\" : \"carliiiAA55\",\r\n    \"firstName\" : \"Carl\",\r\n    \"lastName\" : \"Anthony\",\r\n    \"bio\" : \"Farmer\",\r\n    \"email\" : \"carl.anthony@gmail.com\",\r\n    \"birthdate\" : \"1966-01-01\",\r\n    \"address\" : \"LA, California, USA\",\r\n    \"phoneNumber\" : \"+1 3216565656\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "register: email wrong format",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"password\" : \"carliiiAA55\",\r\n    \"firstName\" : \"Carl\",\r\n    \"lastName\" : \"Anthony\",\r\n    \"bio\" : \"Farmer\",\r\n    \"email\" : \"carl.anthony@gmail.com\",\r\n    \"birthdate\" : \"1966-01-01\",\r\n    \"address\" : \"LA, California, USA\",\r\n    \"phoneNumber\" : \"+1 3216565656\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "register: successful",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"password\" : \"carliiiAA55\",\r\n    \"firstName\" : \"Carl\",\r\n    \"lastName\" : \"Anthony\",\r\n    \"bio\" : \"Farmer\",\r\n    \"email\" : \"carl.anthony@gmail.com\",\r\n    \"birthdate\" : \"1966-01-01\",\r\n    \"address\" : \"LA, California, USA\",\r\n    \"phoneNumber\" : \"+1 3216565656\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"register"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

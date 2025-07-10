@@ -18,7 +18,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/register", "/log_in").permitAll()
+                .requestMatchers("/register", "/log_in", "/log_out").permitAll()				// logout is only temporarily here, until session management is implemented
                 .anyRequest().authenticated()
             )
             .csrf(csrf -> csrf.disable())

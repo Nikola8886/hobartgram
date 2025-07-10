@@ -48,7 +48,7 @@ public class UserController {
 		return userService.registerUser(request);
 	}
 	
-	@PostMapping("/logout")
+	@PostMapping("/log_out")
 	public ResponseEntity<String> logout() {
 		return userService.logoutUser();
 	}

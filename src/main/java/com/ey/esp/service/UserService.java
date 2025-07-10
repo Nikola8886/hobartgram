@@ -8,9 +8,7 @@ import com.ey.esp.dto.LoginRequest;
 import com.ey.esp.dto.RegisterRequest;
 import com.ey.esp.entity.User;
 
-public interface UserService {
+public interface UserService {	
 	
-	public ResponseEntity<String> logInUser(LoginRequest loginRequest);
-	public ResponseEntity<String> registerUser(RegisterRequest registerRequest);
-	public ResponseEntity<String> logoutUser();
+	boolean registerUser(RegisterRequest registerRequest);
 }

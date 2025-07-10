@@ -19,46 +19,23 @@ public class UserServiceImpl implements UserService {
 
 	private final UserRepository userRepository;
 	private final PasswordEncoder passwordEncoder;
-	
+	private final ModelMapper modelMapper;
+
 	@Autowired
-	public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+	public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, ModelMapper modelMapper) {
 		this.userRepository = userRepository;
 		this.passwordEncoder = passwordEncoder;
-	}	
-	
-	
-	@Override
-	public ResponseEntity<String> logInUser(LoginRequest loginRequest) {
-		Optional<User> optionalUser = userRepository.findByUsername(loginRequest.getUsername());
-		
-		if(optionalUser.isPresent()) {
-			User user = optionalUser.get();
-	        if (passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())) 
-	            return ResponseEntity.ok("Login successful");				
-		}			
-		
-		return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");		
+		this.modelMapper = modelMapper;
 	}
 
 	@Override
-	public ResponseEntity<String> registerUser(RegisterRequest registerRequest) {
-		// checkIfUserExists();
-		Optional<User> optionalUser = userRepository.findByUsername(registerRequest.getUsername());
-		
-		if(optionalUser.isPresent())			        
-	        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User already exists");	
-		
-		// to-do : validate 		
-		
-		ModelMapper modelMapper = new ModelMapper();
-		User user = modelMapper.map(registerRequest, User.class);		
+	public boolean registerUser(RegisterRequest registerRequest) {
+		if (userRepository.findByUsername(registerRequest.getUsername()).isPresent())
+			return false;
+
+		User user = modelMapper.map(registerRequest, User.class);
 		user.setPassword(passwordEncoder.encode(registerRequest.getPassword()));
-	    userRepository.save(user);
-	    return ResponseEntity.ok("Registered successfully");
-	}
-
-	@Override
-	public ResponseEntity<String> logoutUser() {
-		return ResponseEntity.ok("Logged out successfully");
+		userRepository.save(user);
+		return true;
 	}
 }

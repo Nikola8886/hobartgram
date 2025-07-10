@@ -8,5 +8,5 @@ import com.ey.esp.entity.User;
 
 public interface UserRepository extends JpaRepository<User, Integer>{
 	
-	public Optional<User> findByUsername(String name);	
+	Optional<User> findByUsername(String name);	
 }

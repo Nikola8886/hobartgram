@@ -1,32 +1,55 @@
 package com.ey.esp.security;
 
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+import jakarta.servlet.http.HttpServletResponse;
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-	
-	@Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/register", "/log_in", "/log_out").permitAll()				// logout is only temporarily here, until session management is implemented
-                .anyRequest().authenticated()
-            )
-            .csrf(csrf -> csrf.disable())
-            .formLogin(form -> form.disable());
 
-        return http.build();
-    }
-	
+	private final UserDetailsServiceImpl userDetailsService;
+
+	public SecurityConfig(UserDetailsServiceImpl userDetailsService) {
+		this.userDetailsService = userDetailsService;
+	}
+
+	@Bean
+	public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+		return config.getAuthenticationManager();
+	}
+
+	@Bean
+	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+		http.authorizeHttpRequests(
+				auth -> auth.requestMatchers("/api/register", "/api/login").permitAll().anyRequest().authenticated())
+				.csrf(csrf -> csrf.disable()).formLogin(form -> form.disable())
+				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
+				.httpBasic(Customizer.withDefaults())
+				.logout(logout -> logout
+					    .logoutUrl("/api/logout")
+					    .logoutSuccessHandler((request, response, authentication) -> {
+					    	response.setStatus(HttpServletResponse.SC_OK);
+					        response.setContentType("application/json");
+					        response.getWriter().write("{\"message\": \"Logout successful\"}");
+					    })
+				);
+
+		return http.build();
+	}
+
 	@Bean
 	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();

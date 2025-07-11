@@ -1,6 +1,7 @@
 package com.ey.esp.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 
 @Entity
@@ -11,15 +12,18 @@ public class Post {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(nullable = false, length = 1000)
+	@NotBlank(message = "Content must not be blank")
+	@Size(min = 5, max = 1000, message = "Content must be between 5 and 1000 characters")
 	private String content;
 
-	@Column(name = "created_at", nullable = false)
+	@NotNull
 	private LocalDateTime createdAt;
 
-	@Column(name = "updated_at", nullable = false)
+	@NotNull
 	private LocalDateTime updatedAt;
 
+	@NotNull
+	@Min(value = 1, message = "Created by must be a valid user ID")
 	@Column(name = "created_by", nullable = false)
 	private Long createdBy;
 
@@ -36,10 +40,6 @@ public class Post {
 
 	public Long getId() {
 		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
 	}
 
 	public String getContent() {
@@ -64,5 +64,9 @@ public class Post {
 
 	public void setCreatedBy(Long createdBy) {
 		this.createdBy = createdBy;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
 	}
 }

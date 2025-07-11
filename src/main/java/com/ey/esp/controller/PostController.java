@@ -1,9 +1,11 @@
 package com.ey.esp.controller;
 
+import com.ey.esp.dto.PostRequest;
 import com.ey.esp.entity.Post;
 import com.ey.esp.service.PostService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,37 +15,47 @@ import java.util.List;
 @RequestMapping("/api/posts")
 public class PostController {
 
-	@Autowired
-	private PostService postService;
+	private final PostService postService;
+
+	public PostController(PostService postService) {
+		this.postService = postService;
+	}
 
 	@GetMapping
-	public ResponseEntity<List<Post>> getAllPosts() {
-		List<Post> posts = postService.getAllPosts();
-		return new ResponseEntity<>(posts, HttpStatus.OK);
+	public ResponseEntity<List<Post>> getAllPosts(@PageableDefault(size = 10) Pageable pageable) {
+		List<Post> posts = postService.getAllPosts(pageable);
+		return ResponseEntity.ok(posts);
 	}
 
 	@GetMapping("/{id}")
 	public ResponseEntity<Post> getPostById(@PathVariable Long id) {
 		return postService.getPostById(id)
-			.map(post -> new ResponseEntity<>(post, HttpStatus.OK))
-			.orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
+			.map(ResponseEntity::ok)
+			.orElse(ResponseEntity.notFound().build());
 	}
 
 	@PostMapping
-	public ResponseEntity<Post> createPost(@Valid @RequestBody Post post) {
-		Post createdPost = postService.createPost(post);
-		return new ResponseEntity<>(createdPost, HttpStatus.CREATED);
+	public ResponseEntity<Post> createPost(@Valid @RequestBody PostRequest postRequest) {
+		Post post = new Post();
+		post.setContent(postRequest.getContent());
+		post.setCreatedBy(postRequest.getCreatedBy()); // TODO: Replace with authenticated user ID
+		Post created = postService.createPost(post);
+		return new ResponseEntity<>(created, HttpStatus.CREATED);
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<Post> updatePost(@PathVariable Long id, @Valid @RequestBody Post post) {
-		Post updatedPost = postService.updatePost(id, post);
-		return new ResponseEntity<>(updatedPost, HttpStatus.OK);
+	public ResponseEntity<Post> updatePost(@PathVariable Long id, @Valid @RequestBody PostRequest postRequest) {
+		Post post = new Post();
+		post.setContent(postRequest.getContent());
+		post.setCreatedBy(postRequest.getCreatedBy()); // TODO: Replace with authenticated user ID
+		Post updated = postService.updatePost(id, post);
+		return ResponseEntity.ok(updated);
 	}
 
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deletePost(@PathVariable Long id) {
+		// TODO: Add authentication check to verify post ownership
 		postService.deletePost(id);
-		return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+		return ResponseEntity.noContent().build();
 	}
 }

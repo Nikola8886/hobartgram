@@ -2,20 +2,22 @@ package com.ey.esp.service;
 
 import com.ey.esp.entity.Post;
 import com.ey.esp.repository.PostRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class PostService {
 
-	@Autowired
-	private PostRepository postRepository;
+	private final PostRepository postRepository;
 
-	public List<Post> getAllPosts() {
-		return postRepository.findAll();
+	public PostService(PostRepository postRepository) {
+		this.postRepository = postRepository;
+	}
+
+	public List<Post> getAllPosts(Pageable pageable) {
+		return postRepository.findAll(pageable).getContent();
 	}
 
 	public Optional<Post> getPostById(Long id) {
@@ -23,16 +25,17 @@ public class PostService {
 	}
 
 	public Post createPost(Post post) {
-		System.out.println("Creating post: " + post.getContent());
 		return postRepository.save(post);
 	}
 
 	public Post updatePost(Long id, Post updatedPost) {
-		return postRepository.findById(id).map(post -> {
-			post.setContent(updatedPost.getContent());
-			post.setCreatedBy(updatedPost.getCreatedBy());
-			return postRepository.save(post);
-		}).orElseThrow(() -> new RuntimeException("Post not found"));
+		return postRepository.findById(id)
+			.map(existingPost -> {
+				existingPost.setContent(updatedPost.getContent());
+				existingPost.setCreatedBy(updatedPost.getCreatedBy()); // TODO: Auth check
+				return postRepository.save(existingPost);
+			})
+			.orElseThrow(() -> new NoSuchElementException("Post not found"));
 	}
 
 	public void deletePost(Long id) {

@@ -3,9 +3,7 @@ package com.ey.esp.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -38,14 +36,20 @@ public class SecurityConfig {
 				.csrf(csrf -> csrf.disable()).formLogin(form -> form.disable())
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
 				.httpBasic(Customizer.withDefaults())
-				.logout(logout -> logout
-					    .logoutUrl("/api/logout")
-					    .logoutSuccessHandler((request, response, authentication) -> {
-					    	response.setStatus(HttpServletResponse.SC_OK);
-					        response.setContentType("application/json");
-					        response.getWriter().write("{\"message\": \"Logout successful\"}");
-					    })
-				);
+				.logout(logout -> logout.logoutUrl("/api/logout").invalidateHttpSession(true).clearAuthentication(true)
+						.logoutSuccessHandler((request, response, authentication) -> {
+							if (authentication == null) {
+								// No active session or user was not authenticated
+								response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+								response.setContentType("application/json");
+								response.getWriter().write("{\"error\": \"No active session. Logout failed.\"}");
+							} else {
+								// Successfully logged out
+								response.setStatus(HttpServletResponse.SC_OK);
+								response.setContentType("application/json");
+								response.getWriter().write("{\"message\": \"Logout successful\"}");
+							}
+						}));
 
 		return http.build();
 	}

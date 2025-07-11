@@ -1,14 +1,11 @@
 package com.ey.esp.service;
 
-import java.util.Optional;
-
-import org.springframework.http.ResponseEntity;
-
 import com.ey.esp.dto.LoginRequest;
 import com.ey.esp.dto.RegisterRequest;
-import com.ey.esp.entity.User;
+import jakarta.servlet.http.HttpServletRequest;
 
 public interface UserService {	
 	
+	boolean loginUser(LoginRequest loginRequest, HttpServletRequest request);
 	boolean registerUser(RegisterRequest registerRequest);
 }

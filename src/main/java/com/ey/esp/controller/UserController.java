@@ -35,13 +35,13 @@ public class UserController {
             String errors = result.getAllErrors().stream()
                 .map(ObjectError::getDefaultMessage)
                 .collect(Collectors.joining("; "));
-            return ResponseEntity.status(409).body(errors);
+            return ResponseEntity.status(400).body(errors);
         }
 
         if (this.userService.loginUser(loginRequest, request))
             return ResponseEntity.ok("Login successful");
         else
-            return ResponseEntity.status(409).body("Invalid credentials");        
+            return ResponseEntity.status(401).body("Invalid credentials");        
 	}
 	
 	@PostMapping("/register")
@@ -51,7 +51,7 @@ public class UserController {
 			        .map(ObjectError::getDefaultMessage)
 			        .collect(Collectors.joining("; "));
 
-			    return ResponseEntity.status(409).body(errors);
+			    return ResponseEntity.status(400).body(errors);
 		}
 		
 		if(userService.registerUser(request)) 

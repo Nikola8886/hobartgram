@@ -34,20 +34,20 @@ public class SecurityConfig {
 		http.authorizeHttpRequests(
 				auth -> auth.requestMatchers("/api/register", "/api/login").permitAll().anyRequest().authenticated())
 				.csrf(csrf -> csrf.disable()).formLogin(form -> form.disable())
-				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
+				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.ALWAYS))
 				.httpBasic(Customizer.withDefaults())
 				.logout(logout -> logout.logoutUrl("/api/logout").invalidateHttpSession(true).clearAuthentication(true)
 						.logoutSuccessHandler((request, response, authentication) -> {
 							if (authentication == null) {
 								// No active session or user was not authenticated
 								response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-								response.setContentType("application/json");
-								response.getWriter().write("{\"error\": \"No active session. Logout failed.\"}");
+								response.setContentType("text/plain");
+								response.getWriter().write("No active session. Logout failed.");
 							} else {
 								// Successfully logged out
 								response.setStatus(HttpServletResponse.SC_OK);
-								response.setContentType("application/json");
-								response.getWriter().write("{\"message\": \"Logout successful\"}");
+								response.setContentType("text/plain");
+								response.getWriter().write("Logout successful");
 							}
 						}));
 

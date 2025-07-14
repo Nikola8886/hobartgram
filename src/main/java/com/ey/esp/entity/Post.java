@@ -10,10 +10,10 @@ public class Post {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+	private Integer id;
 
-	@NotBlank(message = "Content must not be blank")
-	@Size(min = 5, max = 1000, message = "Content must be between 5 and 1000 characters")
+	@NotBlank
+	@Size(min = 5, max = 1000)
 	private String content;
 
 	@NotNull
@@ -22,10 +22,9 @@ public class Post {
 	@NotNull
 	private LocalDateTime updatedAt;
 
-	@NotNull
-	@Min(value = 1, message = "Created by must be a valid user ID")
-	@Column(name = "created_by", nullable = false)
-	private Long createdBy;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "created_by", nullable = false)
+	private User createdBy;
 
 	@PrePersist
 	protected void onCreate() {
@@ -37,36 +36,29 @@ public class Post {
 	protected void onUpdate() {
 		this.updatedAt = LocalDateTime.now();
 	}
-
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
-
 	public String getContent() {
 		return content;
 	}
-
 	public void setContent(String content) {
 		this.content = content;
 	}
-
 	public LocalDateTime getCreatedAt() {
 		return createdAt;
 	}
-
 	public LocalDateTime getUpdatedAt() {
 		return updatedAt;
 	}
 
-	public Long getCreatedBy() {
+	public User getCreatedBy() {
 		return createdBy;
 	}
-
-	public void setCreatedBy(Long createdBy) {
+	public void setCreatedBy(User createdBy) {
 		this.createdBy = createdBy;
 	}
-
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 }

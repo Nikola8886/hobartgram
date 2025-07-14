@@ -10,22 +10,11 @@ public class PostRequest {
 	@Size(min = 5, max = 1000, message = "Content must be between 5 and 1000 characters")
 	private String content;
 
-	@NotNull(message = "Created by cannot be null (temporary, will be auth later)")
-	private Long createdBy;
-
 	public String getContent() {
 		return content;
 	}
 
 	public void setContent(String content) {
 		this.content = content;
-	}
-
-	public Long getCreatedBy() {
-		return createdBy;
-	}
-
-	public void setCreatedBy(Long createdBy) {
-		this.createdBy = createdBy;
 	}
 }

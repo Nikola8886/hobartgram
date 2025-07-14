@@ -54,7 +54,7 @@ public class User {
 
 	}
 
-	public User(int id, String username, String firstName, String lastName, String bio, String email, String password,
+	public User(Integer id, String username, String firstName, String lastName, String bio, String email, String password,
 			LocalDate birthdate, String address, String phoneNumber) {
 		super();
 		this.id = id;
@@ -69,11 +69,11 @@ public class User {
 		this.phoneNumber = phoneNumber;
 	}
 
-	public int getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(int id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

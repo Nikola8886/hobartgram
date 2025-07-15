@@ -92,7 +92,7 @@ public class UserServiceImpl implements UserService {
 		if (optionalUser.isEmpty())
 			return Optional.empty();
 		User user = optionalUser.get();
-		if (! user.getUsername().equals(SecurityContextHolder.getContext().getAuthentication().getName()))
+		if (!user.getUsername().equals(SecurityContextHolder.getContext().getAuthentication().getName()))
 			return Optional.empty();
 
 		modelMapper.map(patchUserRequest, user);

@@ -14,9 +14,14 @@ import java.util.Optional;
 public interface UserService {
 
 	boolean loginUser(LoginRequest loginRequest, HttpServletRequest request);
+
 	boolean registerUser(RegisterRequest registerRequest);
+
 	Page<User> getAllUsers(Pageable pageable);
+
 	Optional<User> findUserById(Integer id);
+
 	Optional<User> patchUserById(Integer id, PatchUserRequest patchUserRequest);
+
 	boolean deleteUser(HttpServletRequest request);
 }

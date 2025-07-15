@@ -5,11 +5,10 @@ import com.ey.esp.entity.Post;
 import com.ey.esp.entity.User;
 import com.ey.esp.repository.PostRepository;
 import com.ey.esp.repository.UserRepository;
-import com.ey.esp.service.PostService;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -28,91 +27,54 @@ public class PostServiceImpl implements PostService {
 	@Override
 	public Post createPost(PostRequest postRequest) {
 		if (postRequest.getContent() == null || postRequest.getContent().isBlank()) {
-			throw new RuntimeException("Post content cannot be empty");
+			throw new IllegalArgumentException("Post content cannot be empty");
 		}
-		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-		if (auth == null || !(auth.getPrincipal() instanceof org.springframework.security.core.userdetails.User)) {
-			throw new RuntimeException("Authentication failed");
-		}
-		org.springframework.security.core.userdetails.User userDetails =
-			(org.springframework.security.core.userdetails.User) auth.getPrincipal();
-		Optional<User> optionalUser = userRepository.findByUsername(userDetails.getUsername());
-		if (optionalUser.isEmpty()) {
-			throw new RuntimeException("Authenticated user not found in database");
-		}
+		User user = getAuthenticatedUser();
 		Post post = new Post();
 		post.setContent(postRequest.getContent());
-		post.setCreatedBy(optionalUser.get());
+		post.setCreatedBy(user);
 		return postRepository.save(post);
 	}
 
 	@Override
 	public Page<Post> getAllPosts(Pageable pageable) {
-		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-		org.springframework.security.core.userdetails.User userDetails =
-			(org.springframework.security.core.userdetails.User) auth.getPrincipal();
-		Optional<User> optionalUser = userRepository.findByUsername(userDetails.getUsername());
-		if (optionalUser.isEmpty()) {
-			throw new RuntimeException("User not found");
-		}
-		return postRepository.findByCreatedBy(optionalUser.get(), pageable);
+		User user = getAuthenticatedUser();
+		return postRepository.findByCreatedBy(user, pageable);
 	}
 
 	@Override
+	@PreAuthorize("@postSecurity.isPostOwner(#id)")
 	public Optional<Post> getPostById(Integer id) {
-		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-		org.springframework.security.core.userdetails.User userDetails =
-			(org.springframework.security.core.userdetails.User) auth.getPrincipal();
-		Optional<User> optionalUser = userRepository.findByUsername(userDetails.getUsername());
-		if (optionalUser.isEmpty()) {
-			throw new RuntimeException("User not found");
-		}
-		Optional<Post> post = postRepository.findById(id);
-		if (post.isEmpty()) {
-			throw new RuntimeException("Post with given ID not found");
-		}
-		if (!post.get().getCreatedBy().getId().equals(optionalUser.get().getId())) {
-			throw new RuntimeException("Access denied: not the owner of this post");
-		}
-		return post;
+		return postRepository.findById(id)
+			.or(() -> { throw new EntityNotFoundException("Post with given ID not found"); });
 	}
 
 	@Override
+	@PreAuthorize("@postSecurity.isPostOwner(#id)")
 	public Post updatePost(Integer id, PostRequest postRequest) {
 		if (postRequest.getContent() == null || postRequest.getContent().isBlank()) {
-			throw new RuntimeException("Post content cannot be empty");
+			throw new IllegalArgumentException("Post content cannot be empty");
 		}
 		Post post = postRepository.findById(id)
-			.orElseThrow(() -> new RuntimeException("Post not found"));
-		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-		org.springframework.security.core.userdetails.User userDetails =
-			(org.springframework.security.core.userdetails.User) auth.getPrincipal();
-		Optional<User> optionalUser = userRepository.findByUsername(userDetails.getUsername());
-		if (optionalUser.isEmpty()) {
-			throw new RuntimeException("User not found");
-		}
-		if (!post.getCreatedBy().getId().equals(optionalUser.get().getId())) {
-			throw new RuntimeException("You are not authorized to update this post");
-		}
+			.orElseThrow(() -> new EntityNotFoundException("Post not found"));
 		post.setContent(postRequest.getContent());
 		return postRepository.save(post);
 	}
 
 	@Override
+	@PreAuthorize("@postSecurity.isPostOwner(#id)")
 	public String deletePost(Integer id) {
 		Post post = postRepository.findById(id)
-			.orElseThrow(() -> new RuntimeException("Post not found"));
-		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-		org.springframework.security.core.userdetails.User userDetails =
-			(org.springframework.security.core.userdetails.User) auth.getPrincipal();
-		Optional<User> optionalUser = userRepository.findByUsername(userDetails.getUsername());
-		if (optionalUser.isEmpty()) {
-			throw new RuntimeException("User not found");
-		}
-		if (!post.getCreatedBy().getId().equals(optionalUser.get().getId())) {
-			throw new RuntimeException("You are not authorized to delete this post");
-		}
+			.orElseThrow(() -> new EntityNotFoundException("Post not found"));
 		postRepository.delete(post);
 		return "Post was deleted";
+	}
+
+	private User getAuthenticatedUser() {
+		return userRepository.findByUsername(
+			org.springframework.security.core.context.SecurityContextHolder.getContext()
+				.getAuthentication()
+				.getName()
+		).orElseThrow(() -> new EntityNotFoundException("Authenticated user not found in database"));
 	}
 }

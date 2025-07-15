@@ -30,4 +30,17 @@ CREATE TABLE `users` (
   UNIQUE KEY `UKk8d0f2n7n88w1a16yhua64onx` (`username`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Dump completed on 2025-07-10 11:18:35
+--
+-- Table structure for table `posts`
+--
+DROP TABLE IF EXISTS `posts`;
+
+CREATE TABLE `posts` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `content` varchar(1000) NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `created_by` bigint NOT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  PRIMARY KEY (`id`),
+  CONSTRAINT `posts_chk_1` CHECK ((`created_by` >= 1))
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

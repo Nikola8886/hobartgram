@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 public class PostController {
 
 	private final PostService postService;
+
 	public PostController(PostService postService) {
 		this.postService = postService;
 	}
@@ -24,24 +25,24 @@ public class PostController {
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<?> getPostById(@PathVariable Integer id) {
+	public ResponseEntity<Post> getPostById(@PathVariable Integer id) {
 		return postService.getPostById(id)
 			.map(ResponseEntity::ok)
 			.orElse(ResponseEntity.notFound().build());
 	}
 
 	@PostMapping
-	public ResponseEntity<?> createPost(@Valid @RequestBody PostRequest postRequest) {
+	public ResponseEntity<Post> createPost(@Valid @RequestBody PostRequest postRequest) {
 		return new ResponseEntity<>(postService.createPost(postRequest), HttpStatus.CREATED);
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<?> updatePost(@PathVariable Integer id, @Valid @RequestBody PostRequest postRequest) {
+	public ResponseEntity<Post> updatePost(@PathVariable Integer id, @Valid @RequestBody PostRequest postRequest) {
 		return ResponseEntity.ok(postService.updatePost(id, postRequest));
 	}
 
 	@DeleteMapping("/{id}")
-	public ResponseEntity<?> deletePost(@PathVariable Integer id) {
+	public ResponseEntity<String> deletePost(@PathVariable Integer id) {
 		return ResponseEntity.ok(postService.deletePost(id));
 	}
 }

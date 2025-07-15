@@ -1,7 +1,10 @@
 package com.ey.esp.service;
 
+import com.ey.esp.dto.PatchUserRequest;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,6 +22,8 @@ import com.ey.esp.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
+import java.util.Optional;
+
 @Service
 public class UserServiceImpl implements UserService {
 
@@ -34,7 +39,7 @@ public class UserServiceImpl implements UserService {
 		this.passwordEncoder = passwordEncoder;
 		this.modelMapper = modelMapper;
 	}
-	
+
 	@Override
 	public boolean loginUser(LoginRequest loginRequest, HttpServletRequest request) {
 	    try {
@@ -69,5 +74,36 @@ public class UserServiceImpl implements UserService {
 		user.setPassword(passwordEncoder.encode(registerRequest.getPassword()));
 		userRepository.save(user);
 		return true;
+	}
+
+	@Override
+	public Page<User> getAllUsers(Pageable pageable) {
+		return userRepository.findAll(pageable);
+	}
+
+	@Override
+	public Optional<User> findUserById(Integer id) {
+		return userRepository.findById(id);
+	}
+
+	@Override
+	public Optional<User> patchUserById(Integer id, PatchUserRequest patchUserRequest) {
+		Optional<User> optionalUser = userRepository.findById(id);
+		if(optionalUser.isEmpty())
+			return Optional.empty();
+		User user = optionalUser.get();
+
+		modelMapper.map(patchUserRequest, user);
+		userRepository.save(user);
+		return Optional.of(user);
+	}
+
+	@Override
+	public boolean deleteUserById(Integer id) {
+		if (userRepository.findById(id).isPresent()) {
+			userRepository.deleteById(id);
+			return true;
+		}
+		return false;
 	}
 }

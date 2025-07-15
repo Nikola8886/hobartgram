@@ -44,3 +44,6 @@ CREATE TABLE `posts` (
   PRIMARY KEY (`id`),
   CONSTRAINT `posts_chk_1` CHECK ((`created_by` >= 1))
 ) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+--
+-- Table structure for table `comments`
+--

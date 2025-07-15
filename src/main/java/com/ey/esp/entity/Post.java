@@ -32,7 +32,6 @@ public class Post {
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "created_by", nullable = false)
-	@JsonIgnore
 	private User createdBy;
 
 	public Integer getId() {

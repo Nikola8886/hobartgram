@@ -36,6 +36,8 @@ public class PostServiceImpl implements PostService {
 		return postRepository.save(post);
 	}
 
+
+
 	@Override
 	public Page<Post> getAllPosts(Pageable pageable) {
 		return postRepository.findAll(pageable);

@@ -21,20 +21,24 @@ public class PostController {
 	}
 
 	@GetMapping
-	public ResponseEntity<Page<Post>> getAllPosts(@PageableDefault(size = 10) Pageable pageable) {
-		return ResponseEntity.ok(postService.getAllPosts(pageable));
+	public ResponseEntity<Page<PostRequest>> getAllPosts(@PageableDefault(size = 10) Pageable pageable) {
+		Page<Post> posts = postService.getAllPosts(pageable);
+		Page<PostRequest> response = posts.map(PostRequest::new);
+		return ResponseEntity.ok(response);
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<Post> getPostById(@PathVariable Integer id) {
+	public ResponseEntity<PostRequest> getPostById(@PathVariable Integer id) {
 		return postService.getPostById(id)
-			.map(ResponseEntity::ok)
+			.map(post -> ResponseEntity.ok(new PostRequest(post)))
 			.orElse(ResponseEntity.notFound().build());
 	}
 
+
 	@PostMapping
-	public ResponseEntity<Post> createPost(@Valid @RequestBody PostRequest postRequest) {
-		return new ResponseEntity<>(postService.createPost(postRequest), HttpStatus.CREATED);
+	public ResponseEntity<PostRequest> createPost(@Valid @RequestBody PostRequest postRequest) {
+		Post createdPost = postService.createPost(postRequest);
+		return new ResponseEntity<>(new PostRequest(createdPost), HttpStatus.CREATED);
 	}
 
 	@PutMapping("/{id}")

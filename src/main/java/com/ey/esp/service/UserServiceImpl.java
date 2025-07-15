@@ -1,7 +1,10 @@
 package com.ey.esp.service;
 
+import com.ey.esp.dto.PatchUserRequest;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,6 +22,8 @@ import com.ey.esp.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
+import java.util.Optional;
+
 @Service
 public class UserServiceImpl implements UserService {
 
@@ -34,30 +39,30 @@ public class UserServiceImpl implements UserService {
 		this.passwordEncoder = passwordEncoder;
 		this.modelMapper = modelMapper;
 	}
-	
+
 	@Override
 	public boolean loginUser(LoginRequest loginRequest, HttpServletRequest request) {
-	    try {
-	        Authentication authentication = authenticationManager.authenticate(
-	            new UsernamePasswordAuthenticationToken(
-	                loginRequest.getUsername(),
-	                loginRequest.getPassword()
-	            )
-	        );
+		try {
+			Authentication authentication = authenticationManager.authenticate(
+				new UsernamePasswordAuthenticationToken(
+					loginRequest.getUsername(),
+					loginRequest.getPassword()
+				)
+			);
 
-	        SecurityContextHolder.getContext().setAuthentication(authentication);
+			SecurityContextHolder.getContext().setAuthentication(authentication);
 
-	        HttpSession session = request.getSession(true);
-	        session.setAttribute(
-	            HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
-	            SecurityContextHolder.getContext()
-	        );
+			HttpSession session = request.getSession(true);
+			session.setAttribute(
+				HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
+				SecurityContextHolder.getContext()
+			);
 
-	        return true;
+			return true;
 
-	    } catch (BadCredentialsException e) {
-	        return false;
-	    }
+		} catch (BadCredentialsException e) {
+			return false;
+		}
 	}
 
 	@Override
@@ -69,5 +74,43 @@ public class UserServiceImpl implements UserService {
 		user.setPassword(passwordEncoder.encode(registerRequest.getPassword()));
 		userRepository.save(user);
 		return true;
+	}
+
+	@Override
+	public Page<User> getAllUsers(Pageable pageable) {
+		return userRepository.findAll(pageable);
+	}
+
+	@Override
+	public Optional<User> findUserById(Integer id) {
+		return userRepository.findById(id);
+	}
+
+	@Override
+	public Optional<User> patchUserById(Integer id, PatchUserRequest patchUserRequest) {
+		Optional<User> optionalUser = userRepository.findById(id);
+		if (optionalUser.isEmpty())
+			return Optional.empty();
+		User user = optionalUser.get();
+		if (!user.getUsername().equals(SecurityContextHolder.getContext().getAuthentication().getName()))
+			return Optional.empty();
+
+		modelMapper.map(patchUserRequest, user);
+		userRepository.save(user);
+		return Optional.of(user);
+	}
+
+	@Override
+	public boolean deleteUser(HttpServletRequest request) {
+		Optional<User> optionalUser = userRepository.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+		if (optionalUser.isPresent()) {
+			userRepository.deleteById(optionalUser.get().getId());
+			HttpSession session = request.getSession(false);
+			if (session != null) session.invalidate();
+
+			SecurityContextHolder.clearContext();
+			return true;
+		}
+		return false;
 	}
 }

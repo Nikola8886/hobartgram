@@ -1,6 +1,5 @@
 package com.ey.esp.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import org.springframework.data.annotation.CreatedDate;
@@ -65,4 +64,5 @@ public class Post {
 	public void setId(Integer id) {
 		this.id = id;
 	}
+
 }

@@ -1,6 +1,5 @@
 package com.ey.esp.controller;
 
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.ey.esp.dto.PatchUserRequest;
@@ -83,16 +82,16 @@ public class UserController {
 
 			return ResponseEntity.status(400).body(errors);
 		}
-		Optional<User> optionalUser = userService.patchUserById(id, request);
-		return optionalUser.map(user -> ResponseEntity.ok("Updated user successfully: " + user))
+
+		return userService.patchUserById(id, request).map(user -> ResponseEntity.ok("Updated user successfully: " + user))
 			.orElseGet(() -> ResponseEntity.status(404).body("User could not be updated"));
 	}
 
-	@DeleteMapping("/users/{id}")
-	public ResponseEntity<String> deleteUser(@PathVariable Integer id) {
-		if (userService.deleteUserById(id))
-			return ResponseEntity.ok("User deleted successfully");
+	@DeleteMapping("/users")
+	public ResponseEntity<String> deleteUser(HttpServletRequest request) {
+		if (userService.deleteUser(request))
+			return ResponseEntity.ok("User deleted and logged out successfully");
 		else
-			return ResponseEntity.status(404).body("User not found");
+			return ResponseEntity.status(404).body("User could not be deleted");
 	}
 }

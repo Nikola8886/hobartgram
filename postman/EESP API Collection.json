@@ -144,7 +144,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"firstName\" : \"Bryce\",\r\n    \"bio\" : \"Dancer\"\r\n}",
+							"raw": "{\r\n    \"firstName\" : \"Liam\",\r\n    \"bio\" : \"MMA fighter\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -170,10 +170,10 @@
 				{
 					"name": "delete user",
 					"request": {
-						"method": "GET",
+						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:8080/api/users/9",
+							"raw": "http://localhost:8080/api/users/5",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -182,7 +182,7 @@
 							"path": [
 								"api",
 								"users",
-								"9"
+								"5"
 							]
 						}
 					},

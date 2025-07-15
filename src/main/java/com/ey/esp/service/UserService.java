@@ -18,5 +18,5 @@ public interface UserService {
 	Page<User> getAllUsers(Pageable pageable);
 	Optional<User> findUserById(Integer id);
 	Optional<User> patchUserById(Integer id, PatchUserRequest patchUserRequest);
-	boolean deleteUserById(Integer id);
+	boolean deleteUser(HttpServletRequest request);
 }

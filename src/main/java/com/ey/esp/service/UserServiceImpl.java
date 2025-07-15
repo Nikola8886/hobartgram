@@ -42,27 +42,27 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public boolean loginUser(LoginRequest loginRequest, HttpServletRequest request) {
-	    try {
-	        Authentication authentication = authenticationManager.authenticate(
-	            new UsernamePasswordAuthenticationToken(
-	                loginRequest.getUsername(),
-	                loginRequest.getPassword()
-	            )
-	        );
+		try {
+			Authentication authentication = authenticationManager.authenticate(
+				new UsernamePasswordAuthenticationToken(
+					loginRequest.getUsername(),
+					loginRequest.getPassword()
+				)
+			);
 
-	        SecurityContextHolder.getContext().setAuthentication(authentication);
+			SecurityContextHolder.getContext().setAuthentication(authentication);
 
-	        HttpSession session = request.getSession(true);
-	        session.setAttribute(
-	            HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
-	            SecurityContextHolder.getContext()
-	        );
+			HttpSession session = request.getSession(true);
+			session.setAttribute(
+				HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
+				SecurityContextHolder.getContext()
+			);
 
-	        return true;
+			return true;
 
-	    } catch (BadCredentialsException e) {
-	        return false;
-	    }
+		} catch (BadCredentialsException e) {
+			return false;
+		}
 	}
 
 	@Override
@@ -89,9 +89,11 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public Optional<User> patchUserById(Integer id, PatchUserRequest patchUserRequest) {
 		Optional<User> optionalUser = userRepository.findById(id);
-		if(optionalUser.isEmpty())
+		if (optionalUser.isEmpty())
 			return Optional.empty();
 		User user = optionalUser.get();
+		if (! user.getUsername().equals(SecurityContextHolder.getContext().getAuthentication().getName()))
+			return Optional.empty();
 
 		modelMapper.map(patchUserRequest, user);
 		userRepository.save(user);
@@ -99,9 +101,14 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public boolean deleteUserById(Integer id) {
-		if (userRepository.findById(id).isPresent()) {
-			userRepository.deleteById(id);
+	public boolean deleteUser(HttpServletRequest request) {
+		Optional<User> optionalUser = userRepository.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+		if (optionalUser.isPresent()) {
+			userRepository.deleteById(optionalUser.get().getId());
+			HttpSession session = request.getSession(false);
+			if (session != null) session.invalidate();
+
+			SecurityContextHolder.clearContext();
 			return true;
 		}
 		return false;

@@ -4,6 +4,7 @@ import com.ey.esp.dto.PostRequest;
 import com.ey.esp.entity.Post;
 import com.ey.esp.service.PostService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.*;
@@ -20,7 +21,7 @@ public class PostController {
 	}
 
 	@GetMapping
-	public ResponseEntity<?> getAllPosts(@PageableDefault(size = 10) Pageable pageable) {
+	public ResponseEntity<Page<Post>> getAllPosts(@PageableDefault(size = 10) Pageable pageable) {
 		return ResponseEntity.ok(postService.getAllPosts(pageable));
 	}
 

@@ -6,8 +6,7 @@ import jakarta.validation.constraints.Size;
 
 public class PostRequest {
 
-	@NotBlank(message = "Content must not be blank")
-	@Size(min = 5, max = 1000, message = "Content must be between 5 and 1000 characters")
+	@Size(min = 1, max = 1000, message = "Content must be between 5 and 1000 characters")
 	private String content;
 
 	public String getContent() {

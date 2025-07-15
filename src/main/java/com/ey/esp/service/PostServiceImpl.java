@@ -38,15 +38,17 @@ public class PostServiceImpl implements PostService {
 
 	@Override
 	public Page<Post> getAllPosts(Pageable pageable) {
-		User user = getAuthenticatedUser();
-		return postRepository.findByCreatedBy(user, pageable);
+		return postRepository.findAll(pageable);
 	}
+
 
 	@Override
 	@PreAuthorize("@postSecurity.isPostOwner(#id)")
 	public Optional<Post> getPostById(Integer id) {
 		return postRepository.findById(id)
-			.or(() -> { throw new EntityNotFoundException("Post with given ID not found"); });
+			.or(() -> {
+				throw new EntityNotFoundException("Post with given ID not found");
+			});
 	}
 
 	@Override

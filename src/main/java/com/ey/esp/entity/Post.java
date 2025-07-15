@@ -18,8 +18,7 @@ public class Post {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
 
-	@NotBlank
-	@Size(min = 5, max = 1000)
+	@Size(min = 1, max = 1000)
 	private String content;
 
 	@CreatedDate

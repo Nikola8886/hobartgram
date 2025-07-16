@@ -21,17 +21,17 @@ public class CommentController {
 	}
 
 	@GetMapping("/feed")
-	public ResponseEntity<Page<Comment>> getAllComments(@PageableDefault(size = 10) Pageable pageable) {
+	public ResponseEntity<Page<CommentRequest>> getAllComments(@PageableDefault(size = 10) Pageable pageable) {
 		return ResponseEntity.ok(commentService.getAllComments(pageable));
 	}
 
 	@GetMapping
-	public ResponseEntity<Page<Comment>> getCurrentUserComments(@PageableDefault(size = 10) Pageable pageable) {
+	public ResponseEntity<Page<CommentRequest>> getCurrentUserComments(@PageableDefault(size = 10) Pageable pageable) {
 		return ResponseEntity.ok(commentService.getCurrentUserComments(pageable));
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<Comment> getCommentById(@PathVariable Integer id) {
+	public ResponseEntity<CommentRequest> getCommentById(@PathVariable Integer id) {
 		return commentService.getCommentById(id)
 			.map(ResponseEntity::ok)
 			.orElse(ResponseEntity.notFound().build());

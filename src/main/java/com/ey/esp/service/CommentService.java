@@ -9,9 +9,14 @@ import java.util.Optional;
 
 public interface CommentService {
 	Comment createComment(CommentRequest request);
-	Page<Comment> getCurrentUserComments(Pageable pageable);
-	Page<Comment> getAllComments(Pageable pageable);
-	Optional<Comment> getCommentById(Integer id);
+
+	Page<CommentRequest> getCurrentUserComments(Pageable pageable);
+
+	Page<CommentRequest> getAllComments(Pageable pageable);
+
+	Optional<CommentRequest> getCommentById(Integer id);
+
 	Comment updateComment(Integer id, CommentRequest request);
+
 	String deleteComment(Integer id);
 }

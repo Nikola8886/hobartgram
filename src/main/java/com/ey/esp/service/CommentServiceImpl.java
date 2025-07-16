@@ -33,29 +33,44 @@ public class CommentServiceImpl implements CommentService {
 		User user = getAuthenticatedUser();
 		Post post = postRepository.findById(request.getPostId())
 			.orElseThrow(() -> new EntityNotFoundException("Post not found"));
+
 		Comment comment = new Comment();
 		comment.setContent(request.getContent());
 		comment.setPost(post);
 		comment.setCreatedBy(user);
+
 		return commentRepository.save(comment);
 	}
 
+	private CommentRequest mapToDto(Comment comment) {
+		CommentRequest dto = new CommentRequest();
+		dto.setPostId(comment.getPost().getId());
+		dto.setContent(comment.getContent());
+		dto.setPostContent(comment.getPost().getContent());
+		return dto;
+	}
+	
 	@Override
-	public Page<Comment> getCurrentUserComments(Pageable pageable) {
+	public Page<CommentRequest> getCurrentUserComments(Pageable pageable) {
 		User user = getAuthenticatedUser();
-		return commentRepository.findByCreatedBy(user, pageable);
+		return commentRepository.findByCreatedBy(user, pageable)
+			.map(this::mapToDto);
 	}
 
 	@Override
-	public Page<Comment> getAllComments(Pageable pageable) {
-		return commentRepository.findAll(pageable);
+	public Page<CommentRequest> getAllComments(Pageable pageable) {
+		return commentRepository.findAll(pageable)
+			.map(this::mapToDto);
 	}
 
 	@Override
 	@PreAuthorize("@commentSecurity.isCommentOwner(#id)")
-	public Optional<Comment> getCommentById(Integer id) {
+	public Optional<CommentRequest> getCommentById(Integer id) {
 		return commentRepository.findById(id)
-			.or(() -> { throw new EntityNotFoundException("Comment not found"); });
+			.map(this::mapToDto)
+			.or(() -> {
+				throw new EntityNotFoundException("Comment not found");
+			});
 	}
 
 	@Override
@@ -83,3 +98,4 @@ public class CommentServiceImpl implements CommentService {
 			.orElseThrow(() -> new EntityNotFoundException("User not found"));
 	}
 }
+

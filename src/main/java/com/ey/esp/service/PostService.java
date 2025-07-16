@@ -17,4 +17,5 @@ public interface PostService {
 	Post updatePost(Integer id, PostRequest postRequest);
 
 	String deletePost(Integer id);
+
 }

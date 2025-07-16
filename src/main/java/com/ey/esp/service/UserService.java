@@ -24,4 +24,8 @@ public interface UserService {
 	Optional<User> patchUserById(Integer id, PatchUserRequest patchUserRequest);
 
 	boolean deleteUser(HttpServletRequest request);
+
+	Optional<User> getUserByUsername(String username);
+
+	Optional<User> getCurrentAuthenticatedUser();
 }

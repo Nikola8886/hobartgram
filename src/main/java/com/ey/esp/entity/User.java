@@ -2,6 +2,7 @@ package com.ey.esp.entity;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -47,12 +48,16 @@ public class User {
 	@OneToMany(mappedBy = "createdBy", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Post> posts;
 
-	public User() {
+	@OneToMany(mappedBy = "following", cascade = CascadeType.ALL)
+	private Set<Follow> followers;            // user's followers
 
-	}
+	@OneToMany(mappedBy = "follower", cascade = CascadeType.ALL)
+	private Set<Follow> following;            // who the user is following
+
+	public User() {	}
 
 	public User(Integer id, String username, String firstName, String lastName, String bio, String email, String password,
-			LocalDate birthdate, String address, String phoneNumber) {
+				LocalDate birthdate, String address, String phoneNumber) {
 		super();
 		this.id = id;
 		this.username = username;
@@ -146,10 +151,34 @@ public class User {
 		this.phoneNumber = phoneNumber;
 	}
 
+	public List<Post> getPosts() {
+		return posts;
+	}
+
+	public void setPosts(List<Post> posts) {
+		this.posts = posts;
+	}
+
+	public Set<Follow> getFollowers() {
+		return followers;
+	}
+
+	public void setFollowers(Set<Follow> followers) {
+		this.followers = followers;
+	}
+
+	public Set<Follow> getFollowing() {
+		return following;
+	}
+
+	public void setFollowing(Set<Follow> following) {
+		this.following = following;
+	}
+
 	@Override
 	public String toString() {
 		return "User [id=" + id + ", username=" + username + ", firstName=" + firstName + ", lastName=" + lastName
-				+ ", bio=" + bio + ", email=" + email + ", birthdate=" + birthdate + ", address=" + address
-				+ ", phoneNumber=" + phoneNumber + "]";
+			+ ", bio=" + bio + ", email=" + email + ", birthdate=" + birthdate + ", address=" + address
+			+ ", phoneNumber=" + phoneNumber + "]";
 	}
 }

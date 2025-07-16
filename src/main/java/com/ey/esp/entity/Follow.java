@@ -23,6 +23,13 @@ public class Follow {
 
 	private LocalDateTime followedAt = LocalDateTime.now();
 
+	public Follow() {}
+
+	public Follow(User follower, User following) {
+		this.follower = follower;
+		this.following = following;
+	}
+
 	public Integer getId() {
 		return id;
 	}

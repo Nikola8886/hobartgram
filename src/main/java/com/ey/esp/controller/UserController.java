@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
@@ -37,13 +38,13 @@ public class UserController {
 			String errors = result.getAllErrors().stream()
 				.map(ObjectError::getDefaultMessage)
 				.collect(Collectors.joining("; "));
-			return ResponseEntity.status(400).body(errors);
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
 		}
 
 		if (this.userService.loginUser(loginRequest, request))
 			return ResponseEntity.ok("Login successful");
 		else
-			return ResponseEntity.status(401).body("Invalid credentials");
+			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
 	}
 
 	@PostMapping("/register")
@@ -53,13 +54,13 @@ public class UserController {
 				.map(ObjectError::getDefaultMessage)
 				.collect(Collectors.joining("; "));
 
-			return ResponseEntity.status(400).body(errors);
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
 		}
 
 		if (userService.registerUser(request))
 			return ResponseEntity.ok("Registered successfully");
 		else
-			return ResponseEntity.status(409).body("User already exists");
+			return ResponseEntity.status(HttpStatus.CONFLICT).body("User already exists");
 	}
 
 	@GetMapping("/users")
@@ -70,7 +71,7 @@ public class UserController {
 	@GetMapping("/users/{id}")
 	public ResponseEntity<String> getUserById(@PathVariable Integer id) {
 		return userService.findUserById(id).map(user -> ResponseEntity.ok(user.toString()))
-			.orElseGet(() -> ResponseEntity.status(404).body("User not found"));
+			.orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found"));
 	}
 
 	@PatchMapping("/users/{id}")
@@ -80,11 +81,11 @@ public class UserController {
 				.map(ObjectError::getDefaultMessage)
 				.collect(Collectors.joining("; "));
 
-			return ResponseEntity.status(400).body(errors);
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
 		}
 
 		return userService.patchUserById(id, request).map(user -> ResponseEntity.ok("Updated user successfully: " + user))
-			.orElseGet(() -> ResponseEntity.status(404).body("User could not be updated"));
+			.orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body("User could not be updated"));
 	}
 
 	@DeleteMapping("/users")
@@ -92,6 +93,6 @@ public class UserController {
 		if (userService.deleteUser(request))
 			return ResponseEntity.ok("User deleted and logged out successfully");
 		else
-			return ResponseEntity.status(404).body("User could not be deleted");
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User could not be deleted");
 	}
 }

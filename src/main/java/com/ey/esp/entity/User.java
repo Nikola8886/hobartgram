@@ -48,10 +48,12 @@ public class User {
 	@OneToMany(mappedBy = "createdBy", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Post> posts;
 
-	@OneToMany(mappedBy = "following", cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "following", cascade = CascadeType.ALL, orphanRemoval = true)
+	@JsonIgnore
 	private Set<Follow> followers;            // user's followers
 
-	@OneToMany(mappedBy = "follower", cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "follower", cascade = CascadeType.ALL, orphanRemoval = true)
+	@JsonIgnore
 	private Set<Follow> following;            // who the user is following
 
 	public User() {	}

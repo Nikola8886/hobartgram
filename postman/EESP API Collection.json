@@ -11,6 +11,35 @@
 			"name": "Auth",
 			"item": [
 				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\" : \"markogg\",\r\n    \"password\" : \"nikola123\",\r\n    \"firstName\" : \"Marco\",\r\n    \"lastName\" : \"Kostic\",\r\n    \"bio\" : \"Accountant\",\r\n    \"email\" : \"mar@gmail.com\",\r\n    \"birthdate\" : \"1966-11-11\",\r\n    \"address\" : \"NYC, NY, USA\",\r\n    \"phoneNumber\" : \"+1 3214563721\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "login",
 					"request": {
 						"auth": {
@@ -37,35 +66,6 @@
 							"path": [
 								"api",
 								"login"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "register",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"username\" : \"markogg\",\r\n    \"password\" : \"nikola123\",\r\n    \"firstName\" : \"Marco\",\r\n    \"lastName\" : \"Kostic\",\r\n    \"bio\" : \"Accountant\",\r\n    \"email\" : \"mar@gmail.com\",\r\n    \"birthdate\" : \"1966-11-11\",\r\n    \"address\" : \"NYC, NY, USA\",\r\n    \"phoneNumber\" : \"+1 3214563721\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8080/api/register",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8080",
-							"path": [
-								"api",
-								"register"
 							]
 						}
 					},
@@ -290,6 +290,95 @@
 								"api",
 								"posts",
 								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Follow",
+			"item": [
+				{
+					"name": "follow user",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/follow/ivannn",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"follow",
+								"ivannn"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "unfollow user",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/unfollow/ivannn",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"unfollow",
+								"ivannn"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get followers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/marcopolo/followers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"marcopolo",
+								"followers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get following",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/marcopolo/following",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"marcopolo",
+								"following"
 							]
 						}
 					},

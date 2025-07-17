@@ -58,7 +58,7 @@ public class FollowServiceImpl implements FollowService {
 		User user = userService.getUserByUsername(username)
 			.orElseThrow(() -> new EntityNotFoundException("Could not find user " + username));
 
-		return followRepository.findFollowersByUser(user, pageable);
+		return followRepository.findFollowersForUser(user, pageable);
 	}
 
 	@Override

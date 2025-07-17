@@ -30,9 +30,11 @@ CREATE TABLE `users` (
   UNIQUE KEY `UKk8d0f2n7n88w1a16yhua64onx` (`username`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+
 --
 -- Table structure for table `posts`
 --
+
 DROP TABLE IF EXISTS `posts`;
 
 CREATE TABLE `posts` (
@@ -43,4 +45,23 @@ CREATE TABLE `posts` (
   `updated_at` datetime(6) NOT NULL,
   PRIMARY KEY (`id`),
   CONSTRAINT `posts_chk_1` CHECK ((`created_by` >= 1))
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+--
+-- Table structure for table `follows`
+--
+
+DROP TABLE IF EXISTS `follows`;
+
+CREATE TABLE `follows` (
+						   `id` int NOT NULL AUTO_INCREMENT,
+						   `followed_at` datetime(6) DEFAULT NULL,
+						   `follower_id` int NOT NULL,
+						   `following_id` int NOT NULL,
+						   PRIMARY KEY (`id`),
+						   UNIQUE KEY `UK4faelgsm2rxl2jf3iyjy981ro` (`follower_id`,`following_id`),
+						   KEY `FKonkdkae2ngtx70jqhsh7ol6uq` (`following_id`),
+						   CONSTRAINT `FKonkdkae2ngtx70jqhsh7ol6uq` FOREIGN KEY (`following_id`) REFERENCES `users` (`id`),
+						   CONSTRAINT `FKqnkw0cwwh6572nyhvdjqlr163` FOREIGN KEY (`follower_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

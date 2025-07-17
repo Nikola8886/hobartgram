@@ -14,9 +14,9 @@ public interface FollowRepository extends JpaRepository<Follow, Integer> {
 
     Optional<Follow> findByFollowerAndFollowing(User follower, User following);
 
-    @Query("SELECT f.following FROM Follow f WHERE f.follower = :user")
-    Page<User> findFollowersByUser(@Param("user") User user, Pageable pageable);
-
     @Query("SELECT f.follower FROM Follow f WHERE f.following = :user")
+    Page<User> findFollowersForUser(@Param("user") User user, Pageable pageable);
+
+    @Query("SELECT f.following FROM Follow f WHERE f.follower = :user")
     Page<User> findFollowingByUser(@Param("user") User user, Pageable pageable);
 }

@@ -42,7 +42,7 @@ public class UserController {
 		}
 
 		if (this.userService.loginUser(loginRequest, request))
-			return ResponseEntity.ok("Login successful");
+			return ResponseEntity.ok("Login successful, welcome " +  loginRequest.getUsername());
 		else
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
 	}

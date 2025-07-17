@@ -24,7 +24,8 @@ public class CommentServiceImpl implements CommentService {
 	private final UserRepository userRepository;
 	private final ModelMapper modelMapper;
 
-	public CommentServiceImpl(CommentRepository commentRepository, PostRepository postRepository, UserRepository userRepository, ModelMapper modelMapper) {
+	public CommentServiceImpl(CommentRepository commentRepository,
+							  PostRepository postRepository, UserRepository userRepository, ModelMapper modelMapper) {
 		this.commentRepository = commentRepository;
 		this.postRepository = postRepository;
 		this.userRepository = userRepository;

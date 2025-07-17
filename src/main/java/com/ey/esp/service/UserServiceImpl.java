@@ -102,7 +102,7 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public boolean deleteUser(HttpServletRequest request) {
-		Optional<User> optionalUser = userRepository.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+		Optional<User> optionalUser = getCurrentAuthenticatedUser();
 		if (optionalUser.isPresent()) {
 			userRepository.deleteById(optionalUser.get().getId());
 			HttpSession session = request.getSession(false);
@@ -112,5 +112,15 @@ public class UserServiceImpl implements UserService {
 			return true;
 		}
 		return false;
+	}
+
+	@Override
+	public Optional<User> getUserByUsername(String username) {
+		return userRepository.findByUsername(username);
+	}
+
+	@Override
+	public Optional<User> getCurrentAuthenticatedUser() {
+		return userRepository.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName());
 	}
 }

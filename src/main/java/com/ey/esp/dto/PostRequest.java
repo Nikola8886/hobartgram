@@ -1,12 +1,14 @@
 package com.ey.esp.dto;
 
 import com.ey.esp.entity.Post;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
 public class PostRequest {
 
 	private Integer id;
+	@Size(min = 1, max = 1000, message = "Content must be between 1 and 1000 characters")
 	private String content;
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;

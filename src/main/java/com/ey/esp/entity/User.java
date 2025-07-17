@@ -46,6 +46,7 @@ public class User {
 	private String phoneNumber;
 
 	@OneToMany(mappedBy = "createdBy", cascade = CascadeType.ALL, orphanRemoval = true)
+	@JsonIgnore
 	private List<Post> posts;
 
 	@OneToMany(mappedBy = "following", cascade = CascadeType.ALL, orphanRemoval = true)

@@ -1,6 +1,7 @@
 package com.ey.esp.service;
 
 import com.ey.esp.dto.PatchUserRequest;
+import jakarta.persistence.EntityNotFoundException;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -41,7 +42,7 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public boolean loginUser(LoginRequest loginRequest, HttpServletRequest request) {
+	public void loginUser(LoginRequest loginRequest, HttpServletRequest request) {
 		try {
 			Authentication authentication = authenticationManager.authenticate(
 				new UsernamePasswordAuthenticationToken(
@@ -58,22 +59,19 @@ public class UserServiceImpl implements UserService {
 				SecurityContextHolder.getContext()
 			);
 
-			return true;
-
 		} catch (BadCredentialsException e) {
-			return false;
+			throw new BadCredentialsException("Bad credentials");
 		}
 	}
 
 	@Override
-	public boolean registerUser(RegisterRequest registerRequest) {
+	public void registerUser(RegisterRequest registerRequest) {
 		if (userRepository.findByUsername(registerRequest.getUsername()).isPresent())
-			return false;
+			throw new EntityNotFoundException("Username is already taken");
 
 		User user = modelMapper.map(registerRequest, User.class);
 		user.setPassword(passwordEncoder.encode(registerRequest.getPassword()));
 		userRepository.save(user);
-		return true;
 	}
 
 	@Override
@@ -101,7 +99,7 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public boolean deleteUser(HttpServletRequest request) {
+	public void deleteUser(HttpServletRequest request) {
 		Optional<User> optionalUser = getCurrentAuthenticatedUser();
 		if (optionalUser.isPresent()) {
 			userRepository.deleteById(optionalUser.get().getId());
@@ -109,9 +107,8 @@ public class UserServiceImpl implements UserService {
 			if (session != null) session.invalidate();
 
 			SecurityContextHolder.clearContext();
-			return true;
 		}
-		return false;
+		throw new EntityNotFoundException("User not found");
 	}
 
 	@Override

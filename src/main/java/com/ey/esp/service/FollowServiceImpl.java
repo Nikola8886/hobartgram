@@ -9,8 +9,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 public class FollowServiceImpl implements FollowService {
 
@@ -28,7 +26,7 @@ public class FollowServiceImpl implements FollowService {
 		User following = userService.getUserByUsername(usernameToFollow)
 			.orElseThrow(() -> new EntityNotFoundException("Could not find user " + usernameToFollow));
 		User follower = userService.getCurrentAuthenticatedUser()
-			.orElseThrow(() -> new EntityNotFoundException("Internal error, try logging in again"));		// user gets logged out in the middle of the request
+			.orElseThrow(() -> new EntityNotFoundException("Internal error, try logging in again"));        // user gets logged out in the middle of the request
 
 		if (follower.getId() != null && follower.getId().equals(following.getId()))
 			throw new IllegalArgumentException("You cannot follow yourself");
@@ -43,7 +41,7 @@ public class FollowServiceImpl implements FollowService {
 		User following = userService.getUserByUsername(usernameToUnfollow)
 			.orElseThrow(() -> new EntityNotFoundException("Could not find user " + usernameToUnfollow));
 		User follower = userService.getCurrentAuthenticatedUser()
-			.orElseThrow(() -> new EntityNotFoundException("Internal error, try logging in again"));		// user gets logged out in the middle of the request
+			.orElseThrow(() -> new EntityNotFoundException("Internal error, try logging in again"));        // user gets logged out in the middle of the request
 
 		if (follower.getId() != null && follower.getId().equals(following.getId()))
 			throw new IllegalArgumentException("You cannot unfollow yourself");

@@ -25,9 +25,7 @@ public class CommentSecurity {
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		if (auth == null || !auth.isAuthenticated()) return false;
 
-		String username = auth.getName();
-		Optional<User> optionalUser = userRepository.findByUsername(username);
-		Optional<Comment> optionalComment = commentRepository.findById(commentId);
+		String username = auth.getName(); Optional<User> optionalUser = userRepository.findByUsername(username); Optional<Comment> optionalComment = commentRepository.findById(commentId);
 
 		return optionalUser.isPresent() && optionalComment.isPresent()
 			&& optionalComment.get().getCreatedBy().getId().equals(optionalUser.get().getId());

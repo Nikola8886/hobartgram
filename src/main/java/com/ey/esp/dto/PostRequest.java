@@ -14,6 +14,7 @@ public class PostRequest {
 
 	public PostRequest() {
 	}
+
 	public PostRequest(Post post) {
 		this.id = post.getId();
 		this.content = post.getContent();
@@ -21,7 +22,6 @@ public class PostRequest {
 		this.updatedAt = post.getUpdatedAt();
 		this.userId = post.getCreatedBy().getId();
 	}
-
 
 	public Integer getId() {
 		return id;

@@ -10,11 +10,7 @@ import java.util.Optional;
 public interface CommentService {
 	Comment createComment(CommentRequest request);
 
-	Page<CommentRequest> getCurrentUserComments(Pageable pageable);
-
-	Page<CommentRequest> getAllComments(Pageable pageable);
-
-	Optional<CommentRequest> getCommentById(Integer id);
+	Page<CommentRequest> getAllCommentsFromPost(Pageable pageable);
 
 	Comment updateComment(Integer id, CommentRequest request);
 

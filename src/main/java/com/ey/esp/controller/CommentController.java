@@ -20,21 +20,9 @@ public class CommentController {
 		this.commentService = commentService;
 	}
 
-	@GetMapping("/feed")
-	public ResponseEntity<Page<CommentRequest>> getAllComments(@PageableDefault(size = 10) Pageable pageable) {
-		return ResponseEntity.ok(commentService.getAllComments(pageable));
-	}
-
 	@GetMapping
 	public ResponseEntity<Page<CommentRequest>> getCurrentUserComments(@PageableDefault(size = 10) Pageable pageable) {
-		return ResponseEntity.ok(commentService.getCurrentUserComments(pageable));
-	}
-
-	@GetMapping("/{id}")
-	public ResponseEntity<CommentRequest> getCommentById(@PathVariable Integer id) {
-		return commentService.getCommentById(id)
-			.map(ResponseEntity::ok)
-			.orElse(ResponseEntity.notFound().build());
+		return ResponseEntity.ok(commentService.getAllCommentsFromPost(pageable));
 	}
 
 	@PostMapping

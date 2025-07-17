@@ -64,6 +64,7 @@ public class PostServiceImpl implements PostService {
 	}
 
 	@Override
+
 	@PreAuthorize("@postSecurity.isPostOwner(#id)")
 	public String deletePost(Integer id) {
 		Post post = postRepository.findById(id)

@@ -8,6 +8,7 @@ import com.ey.esp.repository.CommentRepository;
 import com.ey.esp.repository.PostRepository;
 import com.ey.esp.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
+import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -21,11 +22,13 @@ public class CommentServiceImpl implements CommentService {
 	private final CommentRepository commentRepository;
 	private final PostRepository postRepository;
 	private final UserRepository userRepository;
+	private final ModelMapper modelMapper;
 
-	public CommentServiceImpl(CommentRepository commentRepository, PostRepository postRepository, UserRepository userRepository) {
+	public CommentServiceImpl(CommentRepository commentRepository, PostRepository postRepository, UserRepository userRepository, ModelMapper modelMapper) {
 		this.commentRepository = commentRepository;
 		this.postRepository = postRepository;
 		this.userRepository = userRepository;
+		this.modelMapper = modelMapper;
 	}
 
 	@Override
@@ -42,35 +45,11 @@ public class CommentServiceImpl implements CommentService {
 		return commentRepository.save(comment);
 	}
 
-	private CommentRequest mapToDto(Comment comment) {
-		CommentRequest dto = new CommentRequest();
-		dto.setPostId(comment.getPost().getId());
-		dto.setContent(comment.getContent());
-		dto.setPostContent(comment.getPost().getContent());
-		return dto;
-	}
-	
 	@Override
-	public Page<CommentRequest> getCurrentUserComments(Pageable pageable) {
+	public Page<CommentRequest> getAllCommentsFromPost(Pageable pageable) {
 		User user = getAuthenticatedUser();
 		return commentRepository.findByCreatedBy(user, pageable)
-			.map(this::mapToDto);
-	}
-
-	@Override
-	public Page<CommentRequest> getAllComments(Pageable pageable) {
-		return commentRepository.findAll(pageable)
-			.map(this::mapToDto);
-	}
-
-	@Override
-	@PreAuthorize("@commentSecurity.isCommentOwner(#id)")
-	public Optional<CommentRequest> getCommentById(Integer id) {
-		return commentRepository.findById(id)
-			.map(this::mapToDto)
-			.or(() -> {
-				throw new EntityNotFoundException("Comment not found");
-			});
+			.map(comment -> modelMapper.map(comment, CommentRequest.class));
 	}
 
 	@Override

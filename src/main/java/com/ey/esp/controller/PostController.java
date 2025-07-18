@@ -1,5 +1,6 @@
 package com.ey.esp.controller;
 
+import com.ey.esp.dto.CustomResponse;
 import com.ey.esp.dto.PostRequest;
 import com.ey.esp.entity.Post;
 import com.ey.esp.service.PostService;
@@ -21,28 +22,28 @@ public class PostController {
 	}
 
 	@GetMapping
-	public ResponseEntity<Page<PostRequest>> getAllPosts(@PageableDefault(size = 10) Pageable pageable) {
-		return ResponseEntity.ok(postService.getAllPosts(pageable).map(PostRequest::new));
+	public ResponseEntity<CustomResponse<Page<Post>>> getAllPosts(@PageableDefault(size = 15) Pageable pageable) {
+		return ResponseEntity.ok(CustomResponse.successOf(postService.getAllPosts(pageable), "Fetched posts successfully"));
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<PostRequest> getPostById(@PathVariable Integer id) {
-		return postService.getPostById(id)
-			.map(post -> ResponseEntity.ok(new PostRequest(post)))
-			.orElse(ResponseEntity.notFound().build());
+	public ResponseEntity<CustomResponse<Post>> getPostById(@PathVariable Integer id) {
+		Post post = postService.getPostById(id);
+		return ResponseEntity.ok(CustomResponse.successOf(post,  "Fetched post successfully"));
 	}
+
 	@PostMapping
-	public ResponseEntity<PostRequest> createPost(@Valid @RequestBody PostRequest postRequest) {
-		return new ResponseEntity<>(new PostRequest(postService.createPost(postRequest)), HttpStatus.CREATED);
+	public ResponseEntity<CustomResponse<Post>> createPost(@Valid @RequestBody PostRequest postRequest) {
+		return ResponseEntity.ok(CustomResponse.successOf(postService.createPost(postRequest), "Post created successfully", HttpStatus.CREATED));
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<Post> updatePost(@PathVariable Integer id, @Valid @RequestBody PostRequest postRequest) {
-		return ResponseEntity.ok(postService.updatePost(id, postRequest));
+	public ResponseEntity<CustomResponse<Post>> updatePost(@PathVariable Integer id, @Valid @RequestBody PostRequest postRequest) {
+		return ResponseEntity.ok(CustomResponse.successOf(postService.updatePost(id, postRequest), "Post updated successfully"));
 	}
 
 	@DeleteMapping("/{id}")
-	public ResponseEntity<String> deletePost(@PathVariable Integer id) {
-		return ResponseEntity.ok(postService.deletePost(id));
+	public ResponseEntity<CustomResponse<Void>> deletePost(@PathVariable Integer id) {
+		return ResponseEntity.ok(CustomResponse.successMessage(postService.deletePost(id)));
 	}
 }

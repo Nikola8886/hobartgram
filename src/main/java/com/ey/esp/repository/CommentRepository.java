@@ -10,6 +10,4 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface CommentRepository extends JpaRepository<Comment, Integer> {
 
 	Page<Comment> findByPost(Post post, Pageable pageable);
-
-	Page<Comment> findByCreatedBy(User user, Pageable pageable);
 }

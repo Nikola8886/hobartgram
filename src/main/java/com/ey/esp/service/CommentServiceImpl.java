@@ -12,9 +12,8 @@ import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public class CommentServiceImpl implements CommentService {
@@ -47,9 +46,10 @@ public class CommentServiceImpl implements CommentService {
 	}
 
 	@Override
-	public Page<CommentRequest> getAllCommentsFromPost(Pageable pageable) {
-		User user = getAuthenticatedUser();
-		return commentRepository.findByCreatedBy(user, pageable)
+	public Page<CommentRequest> getAllCommentsFromPost(Integer id, Pageable pageable) {
+		Post post = postRepository.findById(id)
+			.orElseThrow(() -> new EntityNotFoundException("Post not found"));
+		return commentRepository.findByPost(post, pageable)
 			.map(comment -> modelMapper.map(comment, CommentRequest.class));
 	}
 
@@ -72,8 +72,7 @@ public class CommentServiceImpl implements CommentService {
 	}
 
 	private User getAuthenticatedUser() {
-		String username = org.springframework.security.core.context.SecurityContextHolder
-			.getContext().getAuthentication().getName();
+		String username = SecurityContextHolder.getContext().getAuthentication().getName();
 		return userRepository.findByUsername(username)
 			.orElseThrow(() -> new EntityNotFoundException("User not found"));
 	}

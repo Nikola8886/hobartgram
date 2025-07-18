@@ -13,15 +13,12 @@ public class CommentRequest {
     @Size(min = 1, max = 500, message = "Comment must be between 1 and 500 characters")
     private String content;
 
-    private String postContent;
-
     public CommentRequest() {
     }
 
     public CommentRequest(Integer postId, String content, String postContent) {
         this.postId = postId;
         this.content = content;
-        this.postContent = postContent;
     }
 
     public Integer getPostId() {
@@ -38,13 +35,5 @@ public class CommentRequest {
 
     public void setContent(String content) {
         this.content = content;
-    }
-
-    public String getPostContent() {
-        return postContent;
-    }
-
-    public void setPostContent(String postContent) {
-        this.postContent = postContent;
     }
 }

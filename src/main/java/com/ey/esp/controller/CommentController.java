@@ -20,22 +20,22 @@ public class CommentController {
 		this.commentService = commentService;
 	}
 
-	@GetMapping
-	public ResponseEntity<Page<CommentRequest>> getCurrentUserComments(@PageableDefault(size = 10) Pageable pageable) {
-		return ResponseEntity.ok(commentService.getAllCommentsFromPost(pageable));
+	@GetMapping("/post/{id}")
+	public ResponseEntity<Page<CommentRequest>> getAllCommentsFromPost(@PathVariable Integer id, @PageableDefault(size = 10) Pageable pageable) {
+		return ResponseEntity.ok(commentService.getAllCommentsFromPost(id,pageable));
 	}
 
-	@PostMapping
+	@PostMapping("/create")
 	public ResponseEntity<Comment> createComment(@Valid @RequestBody CommentRequest request) {
 		return new ResponseEntity<>(commentService.createComment(request), HttpStatus.CREATED);
 	}
 
-	@PatchMapping("/{id}")
+	@PatchMapping("/update/{id}")
 	public ResponseEntity<Comment> updateComment(@PathVariable Integer id, @Valid @RequestBody CommentRequest request) {
 		return ResponseEntity.ok(commentService.updateComment(id, request));
 	}
 
-	@DeleteMapping("/{id}")
+	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<String> deleteComment(@PathVariable Integer id) {
 		return ResponseEntity.ok(commentService.deleteComment(id));
 	}

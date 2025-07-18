@@ -1,11 +1,15 @@
 package com.ey.esp.service;
 
+import com.ey.esp.dto.CustomResponse;
 import com.ey.esp.dto.PatchUserRequest;
 import jakarta.persistence.EntityNotFoundException;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -22,8 +26,11 @@ import com.ey.esp.repository.UserRepository;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
 
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -42,7 +49,8 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public void loginUser(LoginRequest loginRequest, HttpServletRequest request) {
+	public void loginUser(LoginRequest loginRequest, BindingResult result, HttpServletRequest request) {
+		checkForRequestBodyErrors(result);
 		try {
 			Authentication authentication = authenticationManager.authenticate(
 				new UsernamePasswordAuthenticationToken(
@@ -65,9 +73,10 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public void registerUser(RegisterRequest registerRequest) {
+	public void registerUser(RegisterRequest registerRequest, BindingResult result) {
+		checkForRequestBodyErrors(result);
 		if (userRepository.findByUsername(registerRequest.getUsername()).isPresent())
-			throw new EntityNotFoundException("Username is already taken");
+			throw new IllegalStateException("Username is already taken");
 
 		User user = modelMapper.map(registerRequest, User.class);
 		user.setPassword(passwordEncoder.encode(registerRequest.getPassword()));
@@ -80,35 +89,37 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public Optional<User> findUserById(Integer id) {
-		return userRepository.findById(id);
+	public User findUserById(Integer id) {
+		return userRepository.findById(id)
+			.orElseThrow(() -> new EntityNotFoundException("User not found"));
 	}
 
 	@Override
-	public Optional<User> patchUserById(Integer id, PatchUserRequest patchUserRequest) {
+	public User patchUserById(Integer id, PatchUserRequest patchUserRequest, BindingResult result) {
+		checkForRequestBodyErrors(result);
 		Optional<User> optionalUser = userRepository.findById(id);
 		if (optionalUser.isEmpty())
-			return Optional.empty();
+			throw new EntityNotFoundException("User not found");
 		User user = optionalUser.get();
 		if (!user.getUsername().equals(SecurityContextHolder.getContext().getAuthentication().getName()))
-			return Optional.empty();
+			throw new AccessDeniedException("You cannot change another user's profile");
 
 		modelMapper.map(patchUserRequest, user);
 		userRepository.save(user);
-		return Optional.of(user);
+		return user;
 	}
 
 	@Override
 	public void deleteUser(HttpServletRequest request) {
 		Optional<User> optionalUser = getCurrentAuthenticatedUser();
-		if (optionalUser.isPresent()) {
-			userRepository.deleteById(optionalUser.get().getId());
-			HttpSession session = request.getSession(false);
-			if (session != null) session.invalidate();
+		if (optionalUser.isEmpty())
+			throw new EntityNotFoundException("User not found");
 
-			SecurityContextHolder.clearContext();
-		}
-		throw new EntityNotFoundException("User not found");
+		userRepository.deleteById(optionalUser.get().getId());
+		HttpSession session = request.getSession(false);
+		if (session != null) session.invalidate();
+
+		SecurityContextHolder.clearContext();
 	}
 
 	@Override
@@ -119,5 +130,16 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public Optional<User> getCurrentAuthenticatedUser() {
 		return userRepository.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+	}
+
+	@Override
+	public void checkForRequestBodyErrors(BindingResult result) {
+		if (result.hasErrors()) {
+			String errors = result.getAllErrors().stream()
+				.map(ObjectError::getDefaultMessage)
+				.collect(Collectors.joining("; "));
+
+			throw new IllegalArgumentException(errors);
+		}
 	}
 }

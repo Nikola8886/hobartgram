@@ -1,17 +1,13 @@
 package com.ey.esp.controller;
 
-import java.util.stream.Collectors;
-
 import com.ey.esp.dto.CustomResponse;
 import com.ey.esp.dto.PatchUserRequest;
 import com.ey.esp.entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
 import com.ey.esp.dto.LoginRequest;
@@ -33,29 +29,13 @@ public class UserController {
 
 	@PostMapping("/login")
 	public ResponseEntity<CustomResponse<Void>> login(@Valid @RequestBody LoginRequest loginRequest, BindingResult result, HttpServletRequest request) {
-		if (result.hasErrors()) {
-			String errors = result.getAllErrors().stream()
-				.map(ObjectError::getDefaultMessage)
-				.collect(Collectors.joining("; "));
-			return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-				.body(CustomResponse.errorOf(errors, HttpStatus.BAD_REQUEST));
-		}
-
-		userService.loginUser(loginRequest, request);
+		userService.loginUser(loginRequest, result, request);
 		return ResponseEntity.ok(CustomResponse.successMessage("Login successful, welcome " + loginRequest.getUsername()));
 	}
 
 	@PostMapping("/register")
 	public ResponseEntity<CustomResponse<Void>> register(@Valid @RequestBody RegisterRequest registerRequest, BindingResult result) {
-		if (result.hasErrors()) {
-			String errors = result.getAllErrors().stream()
-				.map(ObjectError::getDefaultMessage)
-				.collect(Collectors.joining("; "));
-
-			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(CustomResponse.errorOf(errors, HttpStatus.BAD_REQUEST));
-		}
-
-		userService.registerUser(registerRequest);
+		userService.registerUser(registerRequest, result);
 		return ResponseEntity.ok(CustomResponse.successMessage("Registered user " + registerRequest.getUsername() + " successfully"));
 	}
 
@@ -65,26 +45,15 @@ public class UserController {
 	}
 
 	@GetMapping("/users/{id}")
-	public ResponseEntity<CustomResponse<Void>> getUserById(@PathVariable Integer id) {
-		return userService.findUserById(id)
-			.map(user -> ResponseEntity.ok(CustomResponse.successMessage(user.toString())))
-			.orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(CustomResponse.errorOf("User not found", HttpStatus.NOT_FOUND)));
+	public ResponseEntity<CustomResponse<User>> getUserById(@PathVariable Integer id) {
+		User user = userService.findUserById(id);
+		return ResponseEntity.ok(CustomResponse.successOf(user, "Fetched user " + user.getUsername()));
 	}
 
 	@PatchMapping("/users/{id}")
-	public ResponseEntity<CustomResponse<Void>> patchUser(@Valid @PathVariable Integer id, @RequestBody PatchUserRequest request, BindingResult result) {
-		if (result.hasErrors()) {
-			String errors = result.getAllErrors().stream()
-				.map(ObjectError::getDefaultMessage)
-				.collect(Collectors.joining("; "));
-
-			return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-				.body(CustomResponse.errorOf(errors, HttpStatus.BAD_REQUEST));
-		}
-
-		return userService.patchUserById(id, request)
-			.map(user -> ResponseEntity.ok(CustomResponse.successMessage("Updated user " + user.getUsername())))
-			.orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(CustomResponse.errorOf("User could not be updated", HttpStatus.NOT_FOUND)));
+	public ResponseEntity<CustomResponse<User>> patchUser(@Valid @PathVariable Integer id, @RequestBody PatchUserRequest request, BindingResult result) {
+		User user = userService.patchUserById(id, request, result);
+		return ResponseEntity.ok(CustomResponse.successOf(user, "Updated user " + user.getUsername()));
 	}
 
 	@DeleteMapping("/users")

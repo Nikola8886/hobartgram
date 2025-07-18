@@ -31,7 +31,7 @@ public class GlobalExceptionHandler {
 	}
 
 	@ExceptionHandler(BadCredentialsException.class)
-	public ResponseEntity<CustomResponse<Void>> handleBadCredentialsException(IllegalStateException ex) {
+	public ResponseEntity<CustomResponse<Void>> handleBadCredentialsException(BadCredentialsException ex) {
 		return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
 	}
 

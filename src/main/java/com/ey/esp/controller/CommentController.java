@@ -30,7 +30,7 @@ public class CommentController {
 		return new ResponseEntity<>(commentService.createComment(request), HttpStatus.CREATED);
 	}
 
-	@PutMapping("/{id}")
+	@PatchMapping("/{id}")
 	public ResponseEntity<Comment> updateComment(@PathVariable Integer id, @Valid @RequestBody CommentRequest request) {
 		return ResponseEntity.ok(commentService.updateComment(id, request));
 	}

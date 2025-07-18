@@ -1,6 +1,18 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: sans-serif;
+:root {
+  /* EY Primary Colors */
+  --ey-yellow: #FFD900;
+  --ey-black: #1C1C1C;
+  --ey-white: #FFFFFF;
+
+  /* Additional Colors (based on EY StudentJobs site) */
+  --ey-gray: #F5F5F5;
+  --ey-dark-gray: #4A4A4A;
+  --ey-light-gray: #EAEAEA;
+  --ey-blue: #0072CE;
+  --ey-link-hover: #005999;
+
+  /* Status Colors */
+  --success: #28a745;
+  --error: #dc3545;
+  --warning: #ffc107;
 }

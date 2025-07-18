@@ -1,7 +1,10 @@
 package com.ey.esp.security;
 
+import com.ey.esp.dto.CustomResponse;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -33,23 +36,24 @@ public class SecurityConfig {
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.authorizeHttpRequests(
 				auth -> auth.requestMatchers("/api/register", "/api/login").permitAll().anyRequest().authenticated())
-				.csrf(csrf -> csrf.disable()).formLogin(form -> form.disable())
-				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.ALWAYS))
-				.httpBasic(Customizer.withDefaults())
-				.logout(logout -> logout.logoutUrl("/api/logout").invalidateHttpSession(true).clearAuthentication(true)
-						.logoutSuccessHandler((request, response, authentication) -> {
-							if (authentication == null) {
-								// No active session or user was not authenticated
-								response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-								response.setContentType("text/plain");
-								response.getWriter().write("No active session. Logout failed.");
-							} else {
-								// Successfully logged out
-								response.setStatus(HttpServletResponse.SC_OK);
-								response.setContentType("text/plain");
-								response.getWriter().write("Logout successful");
-							}
-						}));
+			.csrf(csrf -> csrf.disable()).formLogin(form -> form.disable())
+			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.ALWAYS))
+			.httpBasic(Customizer.withDefaults())
+			.logout(logout -> logout.logoutUrl("/api/logout").invalidateHttpSession(true).clearAuthentication(true)
+				.logoutSuccessHandler((request, response, authentication) -> {
+					ObjectMapper objectMapper = new ObjectMapper();
+					response.setContentType("application/json");
+
+					if (authentication == null) {
+						// No active session or user was not authenticated
+						response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+						objectMapper.writeValue(response.getWriter(), CustomResponse.errorOf("No active session. Logout failed", HttpStatus.FORBIDDEN));
+					} else {
+						// Successfully logged out
+						response.setStatus(HttpServletResponse.SC_OK);
+						objectMapper.writeValue(response.getWriter(), CustomResponse.successMessage("Logged out successfully"));
+					}
+				}));
 
 		return http.build();
 	}

@@ -7,25 +7,27 @@ import com.ey.esp.entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.validation.BindingResult;
 
-import java.util.List;
 import java.util.Optional;
 
 public interface UserService {
 
-	boolean loginUser(LoginRequest loginRequest, HttpServletRequest request);
+	void loginUser(LoginRequest loginRequest, BindingResult result, HttpServletRequest request);
 
-	boolean registerUser(RegisterRequest registerRequest);
+	void registerUser(RegisterRequest registerRequest, BindingResult result);
 
 	Page<User> getAllUsers(Pageable pageable);
 
-	Optional<User> findUserById(Integer id);
+	User findUserById(Integer id);
 
-	Optional<User> patchUserById(Integer id, PatchUserRequest patchUserRequest);
+	User updateUserById(Integer id, PatchUserRequest patchUserRequest, BindingResult result);
 
-	boolean deleteUser(HttpServletRequest request);
+	void deleteUser(HttpServletRequest request);
 
 	Optional<User> getUserByUsername(String username);
+
+	User getSelf();
 
 	Optional<User> getCurrentAuthenticatedUser();
 }

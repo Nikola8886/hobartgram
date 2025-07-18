@@ -12,7 +12,7 @@ public interface PostService {
 
 	Page<Post> getAllPosts(Pageable pageable);
 
-	Optional<Post> getPostById(Integer id);
+	Post getPostById(Integer id);
 
 	Post updatePost(Integer id, PostRequest postRequest);
 

@@ -27,10 +27,9 @@ public class PostController {
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<CustomResponse<Void>> getPostById(@PathVariable Integer id) {
-		return postService.getPostById(id)
-			.map(post -> ResponseEntity.ok(CustomResponse.successMessage(post.toString())))
-			.orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(CustomResponse.errorOf("Post not found", HttpStatus.NOT_FOUND)));
+	public ResponseEntity<CustomResponse<Post>> getPostById(@PathVariable Integer id) {
+		Post post = postService.getPostById(id);
+		return ResponseEntity.ok(CustomResponse.successOf(post,  "Fetched post successfully"));
 	}
 
 	@PostMapping

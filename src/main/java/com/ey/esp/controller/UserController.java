@@ -51,8 +51,8 @@ public class UserController {
 	}
 
 	@PatchMapping("/users/{id}")
-	public ResponseEntity<CustomResponse<User>> patchUser(@Valid @PathVariable Integer id, @RequestBody PatchUserRequest request, BindingResult result) {
-		User user = userService.patchUserById(id, request, result);
+	public ResponseEntity<CustomResponse<User>> updateUser(@Valid @PathVariable Integer id, @RequestBody PatchUserRequest request, BindingResult result) {
+		User user = userService.updateUserById(id, request, result);
 		return ResponseEntity.ok(CustomResponse.successOf(user, "Updated user " + user.getUsername()));
 	}
 
@@ -60,5 +60,11 @@ public class UserController {
 	public ResponseEntity<CustomResponse<Void>> deleteUser(HttpServletRequest request) {
 		userService.deleteUser(request);
 		return ResponseEntity.ok(CustomResponse.successMessage("User deleted and logged out successfully"));
+	}
+
+	@GetMapping("/me")
+	public ResponseEntity<CustomResponse<User>> me() {
+		User user = userService.getSelf();
+		return ResponseEntity.ok(CustomResponse.successOf(user,  "Fetched user " + user.getUsername()));
 	}
 }

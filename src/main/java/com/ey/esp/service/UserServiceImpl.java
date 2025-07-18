@@ -95,7 +95,7 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public User patchUserById(Integer id, PatchUserRequest patchUserRequest, BindingResult result) {
+	public User updateUserById(Integer id, PatchUserRequest patchUserRequest, BindingResult result) {
 		checkForRequestBodyErrors(result);
 		Optional<User> optionalUser = userRepository.findById(id);
 		if (optionalUser.isEmpty())
@@ -128,11 +128,16 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
+	public User getSelf() {
+		return getCurrentAuthenticatedUser()
+			.orElseThrow(() -> new IllegalStateException("Could not find current user, try logging in again"));
+	}
+
+	@Override
 	public Optional<User> getCurrentAuthenticatedUser() {
 		return userRepository.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName());
 	}
 
-	@Override
 	public void checkForRequestBodyErrors(BindingResult result) {
 		if (result.hasErrors()) {
 			String errors = result.getAllErrors().stream()

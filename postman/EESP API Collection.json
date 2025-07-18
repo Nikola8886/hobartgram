@@ -1,10 +1,9 @@
 {
 	"info": {
-		"_postman_id": "4796882f-c578-47f9-a6f2-6e2ae684184e",
+		"_postman_id": "d4e56c81-52a7-4c89-9778-39162f20b3d6",
 		"name": "EESP API Collection",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "46644727",
-		"_collection_link": "https://dimit-4409601.postman.co/workspace/Dimit's-Workspace~c603ee0d-4ccd-4c9f-85fc-5002420f1e2d/collection/46644727-4796882f-c578-47f9-a6f2-6e2ae684184e?action=share&source=collection_link&creator=46644727"
+		"_exporter_id": "46644722"
 	},
 	"item": [
 		{
@@ -20,7 +19,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"username\" : \"marcopolo\",\r\n    \"password\" : \"testiranje2\"\r\n}",
+							"raw": "{\r\n    \"username\" : \"markogg\",\r\n    \"password\" : \"nikola123\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -215,7 +214,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"content\": \"Ivan ovde i i dalje pravi post\"\r\n}",
+							"raw": "{\r\n  \"content\": \"Andrea se svidja kolegi\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -259,14 +258,14 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{baseURL}}/api/posts/4",
+							"raw": "{{baseURL}}/api/posts/21",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
 								"posts",
-								"4"
+								"21"
 							]
 						}
 					},
@@ -278,14 +277,14 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseURL}}/api/posts/4",
+							"raw": "{{baseURL}}/api/posts/15",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
 								"posts",
-								"4"
+								"15"
 							]
 						}
 					},
@@ -303,7 +302,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"postId\": 14,\r\n  \"content\": \"kako si samo pokidao dime!\"\r\n}",
+							"raw": "{\r\n  \"postId\": 21,\r\n  \"content\": \"i on se njoj svidja\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -311,7 +310,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8080/api/comments",
+							"raw": "http://localhost:8080/api/comments/create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -319,7 +318,8 @@
 							"port": "8080",
 							"path": [
 								"api",
-								"comments"
+								"comments",
+								"create"
 							]
 						}
 					},

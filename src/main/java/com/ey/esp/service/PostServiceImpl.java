@@ -39,7 +39,6 @@ public class PostServiceImpl implements PostService {
 		return postRepository.findAll(pageable);
 	}
 
-
 	@Override
 	@PreAuthorize("@postSecurity.isPostOwner(#id)")
 	public Post getPostById(Integer id) {

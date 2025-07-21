@@ -7,7 +7,8 @@ public class ReactionSummary {
 	private ReactionType reactionType;
 	private String username;
 
-	public ReactionSummary() {}
+	public ReactionSummary() {
+	}
 
 	public ReactionSummary(ReactionType reactionType, String username) {
 		this.reactionType = reactionType;

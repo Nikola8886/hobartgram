@@ -65,6 +65,6 @@ public class UserController {
 	@GetMapping("/me")
 	public ResponseEntity<CustomResponse<User>> me() {
 		User user = userService.getCurrentAuthenticatedUser();
-		return ResponseEntity.ok(CustomResponse.successOf(user,  "Fetched user " + user.getUsername()));
+		return ResponseEntity.ok(CustomResponse.successOf(user, "Fetched user " + user.getUsername()));
 	}
 }

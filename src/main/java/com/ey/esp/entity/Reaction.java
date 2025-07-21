@@ -30,7 +30,8 @@ public class Reaction {
 	@OnDelete(action = OnDeleteAction.CASCADE)
 	private Comment comment;
 
-	public Reaction() {}
+	public Reaction() {
+	}
 
 	public Reaction(ReactionType reactionType, User user, Post post) {
 		this.reactionType = reactionType;

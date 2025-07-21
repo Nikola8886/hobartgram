@@ -1,6 +1,7 @@
 package com.ey.esp.controller;
 
 import com.ey.esp.dto.CommentRequest;
+import com.ey.esp.dto.CustomResponse;
 import com.ey.esp.entity.Comment;
 import com.ey.esp.service.CommentService;
 import jakarta.validation.Valid;
@@ -21,22 +22,25 @@ public class CommentController {
 	}
 
 	@GetMapping("/post/{id}")
-	public ResponseEntity<Page<CommentRequest>> getAllCommentsFromPost(@PathVariable Integer id, @PageableDefault(size = 10) Pageable pageable) {
-		return ResponseEntity.ok(commentService.getAllCommentsFromPost(id,pageable));
+	public ResponseEntity<CustomResponse<Page<CommentRequest>>> getAllCommentsFromPost(@PathVariable Integer id, @PageableDefault(size = 15) Pageable pageable) {
+		return ResponseEntity.ok(CustomResponse
+			.successOf(commentService.getAllCommentsFromPost(id, pageable), "Comments fetched from post " + id));
 	}
 
 	@PostMapping("/create")
-	public ResponseEntity<Comment> createComment(@Valid @RequestBody CommentRequest request) {
-		return new ResponseEntity<>(commentService.createComment(request), HttpStatus.CREATED);
+	public ResponseEntity<CustomResponse<Comment>> createComment(@Valid @RequestBody CommentRequest request) {
+		return ResponseEntity.ok(CustomResponse
+			.successOf(commentService.createComment(request), "Comment created successfully", HttpStatus.CREATED));
 	}
 
 	@PatchMapping("/update/{id}")
-	public ResponseEntity<Comment> updateComment(@PathVariable Integer id, @Valid @RequestBody CommentRequest request) {
-		return ResponseEntity.ok(commentService.updateComment(id, request));
+	public ResponseEntity<CustomResponse<Comment>> updateComment(@PathVariable Integer id, @Valid @RequestBody CommentRequest request) {
+		return ResponseEntity.ok(CustomResponse
+			.successOf(commentService.updateComment(id, request), "Comment " + id + " updated successfully"));
 	}
 
 	@DeleteMapping("/delete/{id}")
-	public ResponseEntity<String> deleteComment(@PathVariable Integer id) {
-		return ResponseEntity.ok(commentService.deleteComment(id));
+	public ResponseEntity<CustomResponse<Void>> deleteComment(@PathVariable Integer id) {
+		return ResponseEntity.ok(CustomResponse.successMessage(commentService.deleteComment(id)));
 	}
 }

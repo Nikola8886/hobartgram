@@ -44,12 +44,12 @@ public class ReactionServiceImpl implements ReactionService {
 			}
 			case COMMENT -> {
 				Comment comment = commentService.getCommentById(id);
-				Optional<Reaction> optionalReaction =  reactionRepository.findByUserAndComment(user, comment);
+				Optional<Reaction> optionalReaction = reactionRepository.findByUserAndComment(user, comment);
 				if (optionalReaction.isPresent()) {
 					if (!checkAndUpdateIfReactionExists(reactionRepository, reactionRequest, optionalReaction.get()))
 						throw new IllegalArgumentException("You already reacted like this on this comment");
 				} else
-					reactionRepository.save( new Reaction(reactionRequest.getReactionType(), user, comment));
+					reactionRepository.save(new Reaction(reactionRequest.getReactionType(), user, comment));
 			}
 			default -> throw new IllegalArgumentException("Unsupported target type");
 		}
@@ -68,8 +68,8 @@ public class ReactionServiceImpl implements ReactionService {
 			}
 			case COMMENT -> {
 				Comment comment = commentService.getCommentById(id);
-				Reaction reaction =  reactionRepository.findByUserAndComment(user, comment)
-						.orElseThrow(() -> new IllegalArgumentException("You did not react on this comment"));
+				Reaction reaction = reactionRepository.findByUserAndComment(user, comment)
+					.orElseThrow(() -> new IllegalArgumentException("You did not react on this comment"));
 
 				reactionRepository.delete(reaction);
 			}
@@ -109,7 +109,7 @@ public class ReactionServiceImpl implements ReactionService {
 	private boolean checkAndUpdateIfReactionExists(ReactionRepository reactionRepository, ReactionRequest reactionRequest, Reaction reaction) {
 		if (reaction.getReactionType() == reactionRequest.getReactionType())
 			return false;
-		else {																						// if the user changes the type of reaction
+		else {                                                                                        // if the user changes the type of reaction
 			reaction.setReactionType(reactionRequest.getReactionType());
 			reactionRepository.save(reaction);
 			return true;

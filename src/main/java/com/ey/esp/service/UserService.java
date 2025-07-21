@@ -9,8 +9,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.validation.BindingResult;
 
-import java.util.Optional;
-
 public interface UserService {
 
 	void loginUser(LoginRequest loginRequest, BindingResult result, HttpServletRequest request);
@@ -25,9 +23,7 @@ public interface UserService {
 
 	void deleteUser(HttpServletRequest request);
 
-	Optional<User> getUserByUsername(String username);
+	User getUserByUsername(String username);
 
-	User getSelf();
-
-	Optional<User> getCurrentAuthenticatedUser();
+	User getCurrentAuthenticatedUser();
 }

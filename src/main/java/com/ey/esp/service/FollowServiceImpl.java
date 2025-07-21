@@ -3,7 +3,6 @@ package com.ey.esp.service;
 import com.ey.esp.entity.Follow;
 import com.ey.esp.entity.User;
 import com.ey.esp.repository.FollowRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -23,10 +22,8 @@ public class FollowServiceImpl implements FollowService {
 
 	@Override
 	public void followUser(String usernameToFollow) {
-		User following = userService.getUserByUsername(usernameToFollow)
-			.orElseThrow(() -> new EntityNotFoundException("Could not find user " + usernameToFollow));
-		User follower = userService.getCurrentAuthenticatedUser()
-			.orElseThrow(() -> new EntityNotFoundException("Internal error, try logging in again"));        // user gets logged out in the middle of the request
+		User following = userService.getUserByUsername(usernameToFollow);
+		User follower = userService.getCurrentAuthenticatedUser();
 
 		if (follower.getId() != null && follower.getId().equals(following.getId()))
 			throw new IllegalArgumentException("You cannot follow yourself");
@@ -38,10 +35,8 @@ public class FollowServiceImpl implements FollowService {
 
 	@Override
 	public void unfollowUser(String usernameToUnfollow) {
-		User following = userService.getUserByUsername(usernameToUnfollow)
-			.orElseThrow(() -> new EntityNotFoundException("Could not find user " + usernameToUnfollow));
-		User follower = userService.getCurrentAuthenticatedUser()
-			.orElseThrow(() -> new EntityNotFoundException("Internal error, try logging in again"));        // user gets logged out in the middle of the request
+		User following = userService.getUserByUsername(usernameToUnfollow);
+		User follower = userService.getCurrentAuthenticatedUser();
 
 		if (follower.getId() != null && follower.getId().equals(following.getId()))
 			throw new IllegalArgumentException("You cannot unfollow yourself");
@@ -53,17 +48,11 @@ public class FollowServiceImpl implements FollowService {
 
 	@Override
 	public Page<User> getUserFollowers(String username, Pageable pageable) {
-		User user = userService.getUserByUsername(username)
-			.orElseThrow(() -> new EntityNotFoundException("Could not find user " + username));
-
-		return followRepository.findFollowersForUser(user, pageable);
+		return followRepository.findFollowersForUser(userService.getUserByUsername(username), pageable);
 	}
 
 	@Override
 	public Page<User> getUserFollowing(String username, Pageable pageable) {
-		User user = userService.getUserByUsername(username)
-			.orElseThrow(() -> new EntityNotFoundException("Could not find user " + username));
-
-		return followRepository.findFollowingByUser(user, pageable);
+		return followRepository.findFollowingByUser(userService.getUserByUsername(username), pageable);
 	}
 }

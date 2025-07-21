@@ -21,12 +21,12 @@ public class Reaction {
 	private User user;
 
 	@ManyToOne
-	@JoinColumn(name = "post_id", nullable = false)
+	@JoinColumn(name = "post_id")
 	@OnDelete(action = OnDeleteAction.CASCADE)
 	private Post post;
 
 	@ManyToOne
-	@JoinColumn(name = "comment_id", nullable = false)
+	@JoinColumn(name = "comment_id")
 	@OnDelete(action = OnDeleteAction.CASCADE)
 	private Comment comment;
 

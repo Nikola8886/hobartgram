@@ -1,6 +1,7 @@
 package com.ey.esp.service;
 
 import com.ey.esp.dto.ReactionRequest;
+import com.ey.esp.dto.ReactionSummary;
 import com.ey.esp.entity.Comment;
 import com.ey.esp.entity.Post;
 import com.ey.esp.entity.Reaction;
@@ -77,24 +78,33 @@ public class ReactionServiceImpl implements ReactionService {
 	}
 
 	@Override
-	public int getNumberOfPostReactions(Post post) {
-		return 0;
+	public int getNumberOfPostReactions(Integer postId) {
+		return reactionRepository.countByPostId(postId);
 	}
 
 	@Override
-	public int getNumberOfCommentReactions(Comment comment) {
-		return 0;
+	public int getNumberOfCommentReactions(Integer commentId) {
+		return reactionRepository.countByCommentId(commentId);
 	}
 
 	@Override
-	public Page<Reaction> getPostReactions(Post post, Pageable pageable) {
-		return null;
+	public Page<ReactionSummary> getPostReactions(Integer postId, Pageable pageable) {
+		return reactionRepository.findByPostId(postId, pageable)
+			.map(reaction -> new ReactionSummary(
+				reaction.getReactionType(),
+				reaction.getUser().getUsername()
+			));
 	}
 
 	@Override
-	public Page<Reaction> getCommentReactions(Comment comment, Pageable pageable) {
-		return null;
+	public Page<ReactionSummary> getCommentReactions(Integer commentId, Pageable pageable) {
+		return reactionRepository.findByCommentId(commentId, pageable)
+			.map(reaction -> new ReactionSummary(
+				reaction.getReactionType(),
+				reaction.getUser().getUsername()
+			));
 	}
+
 
 	private boolean checkAndUpdateIfReactionExists(ReactionRepository reactionRepository, ReactionRequest reactionRequest, Reaction reaction) {
 		if (reaction.getReactionType() == reactionRequest.getReactionType())

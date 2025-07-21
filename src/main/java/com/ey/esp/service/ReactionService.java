@@ -1,6 +1,7 @@
 package com.ey.esp.service;
 
 import com.ey.esp.dto.ReactionRequest;
+import com.ey.esp.dto.ReactionSummary;
 import com.ey.esp.entity.Comment;
 import com.ey.esp.entity.Post;
 import com.ey.esp.entity.Reaction;
@@ -14,11 +15,11 @@ public interface ReactionService {
 
 	void unreact(ReactionTargetType targetType, Integer id);
 
-	int getNumberOfPostReactions(Post post);
+	int getNumberOfPostReactions(Integer postId);
 
-	int getNumberOfCommentReactions(Comment comment);
+	int getNumberOfCommentReactions(Integer commentId);
 
-	Page<Reaction> getPostReactions(Post post, Pageable pageable);
+	Page<ReactionSummary> getPostReactions(Integer postId, Pageable pageable);
 
-	Page<Reaction> getCommentReactions(Comment comment, Pageable pageable);
+	Page<ReactionSummary> getCommentReactions(Integer commentId, Pageable pageable);
 }

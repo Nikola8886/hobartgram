@@ -2,9 +2,13 @@ package com.ey.esp.controller;
 
 import com.ey.esp.dto.CustomResponse;
 import com.ey.esp.dto.ReactionRequest;
+import com.ey.esp.dto.ReactionSummary;
 import com.ey.esp.enums.ReactionTargetType;
 import com.ey.esp.service.ReactionService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,5 +44,27 @@ public class ReactionController {
 	public ResponseEntity<CustomResponse<Void>> unreactToComment(@PathVariable Integer commentId) {
 		reactionService.unreact(ReactionTargetType.COMMENT, commentId);
 		return ResponseEntity.ok(CustomResponse.successMessage("Unreacted successfully on comment " + commentId));
+	}
+
+	@GetMapping("post/{postId}/numberOfReactions")
+	public ResponseEntity<CustomResponse<Integer>> getNumberOfPostReactions(@PathVariable Integer postId) {
+		Integer num = reactionService.getNumberOfPostReactions(postId);
+		return ResponseEntity.ok(CustomResponse.successOf(num, "Number of reactions on post " + postId + ": " + num));
+	}
+
+	@GetMapping("comment/{commentId}/numberOfReactions")
+	public ResponseEntity<CustomResponse<Integer>> getNumberOfCommentReactions(@PathVariable Integer commentId) {
+		Integer num = reactionService.getNumberOfCommentReactions(commentId);
+		return ResponseEntity.ok(CustomResponse.successOf(num, "Number of reactions on comment " + commentId + ": " + num));
+	}
+
+	@GetMapping("/post/{postId}/allReactions")
+	public ResponseEntity<CustomResponse<Page<ReactionSummary>>> getAllPostReactions(@PathVariable Integer postId, @PageableDefault(size = 20) Pageable pageable) {
+		return ResponseEntity.ok(CustomResponse.successOf(reactionService.getPostReactions(postId, pageable), "Fetched post reactions successfully"));
+	}
+
+	@GetMapping("/comment/{commendId}/allReactions")
+	public ResponseEntity<CustomResponse<Page<ReactionSummary>>> getAllCommentReactions(@PathVariable Integer commendId, @PageableDefault(size = 20) Pageable pageable) {
+		return ResponseEntity.ok(CustomResponse.successOf(reactionService.getCommentReactions(commendId, pageable), "Fetched comment reactions successfully"));
 	}
 }

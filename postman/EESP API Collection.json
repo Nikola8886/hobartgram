@@ -1,9 +1,10 @@
 {
 	"info": {
-		"_postman_id": "d4e56c81-52a7-4c89-9778-39162f20b3d6",
+		"_postman_id": "e6ae5a6a-3ecb-4f45-9a49-713bc129aabd",
 		"name": "EESP API Collection",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "46644722"
+		"_exporter_id": "46644727",
+		"_collection_link": "https://dimit-4409601.postman.co/workspace/Dimit's-Workspace~c603ee0d-4ccd-4c9f-85fc-5002420f1e2d/collection/46644727-e6ae5a6a-3ecb-4f45-9a49-713bc129aabd?action=share&source=collection_link&creator=46644727"
 	},
 	"item": [
 		{
@@ -19,7 +20,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"username\" : \"markogg\",\r\n    \"password\" : \"nikola123\"\r\n}",
+							"raw": "{\r\n    \"username\" : \"marcopolo\",\r\n    \"password\" : \"testiranje2\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -214,7 +215,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"content\": \"Andrea se svidja kolegi\"\r\n}",
+							"raw": "{\r\n  \"content\": \"Ivan ovde i i dalje pravi post\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -258,14 +259,14 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{baseURL}}/api/posts/21",
+							"raw": "{{baseURL}}/api/posts/4",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
 								"posts",
-								"21"
+								"4"
 							]
 						}
 					},
@@ -277,14 +278,95 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseURL}}/api/posts/15",
+							"raw": "{{baseURL}}/api/posts/4",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
 								"posts",
-								"15"
+								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Follow",
+			"item": [
+				{
+					"name": "follow user",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/follow/ivannn",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"follow",
+								"ivannn"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "unfollow user",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/unfollow/ivannn",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"unfollow",
+								"ivannn"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get followers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/marcopolo/followers",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"marcopolo",
+								"followers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get following",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/marcopolo/following",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"marcopolo",
+								"following"
 							]
 						}
 					},
@@ -402,79 +484,233 @@
 			]
 		},
 		{
-			"name": "Follow",
+			"name": "Reaction",
 			"item": [
 				{
-					"name": "follow user",
+					"name": "react to post",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"reactionType\" : \"SAD\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
 						"url": {
-							"raw": "{{baseURL}}/api/follow/ivannn",
+							"raw": "{{baseURL}}/api/post/9/reaction",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
-								"follow",
-								"ivannn"
+								"post",
+								"9",
+								"reaction"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "unfollow user",
+					"name": "unreact to post",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{baseURL}}/api/unfollow/ivannn",
+							"raw": "{{baseURL}}/api/post/11/reaction",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
-								"unfollow",
-								"ivannn"
+								"post",
+								"11",
+								"reaction"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "get followers",
+					"name": "number of post reactions",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "GET",
 						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"reactionType\" : \"SAD\"\r\n}"
+						},
 						"url": {
-							"raw": "{{baseURL}}/api/marcopolo/followers",
+							"raw": "{{baseURL}}/api/post/9/numberOfReactions",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
-								"marcopolo",
-								"followers"
+								"post",
+								"9",
+								"numberOfReactions"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "get following",
+					"name": "all post reactions",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "GET",
 						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"reactionType\" : \"SAD\"\r\n}"
+						},
 						"url": {
-							"raw": "{{baseURL}}/api/marcopolo/following",
+							"raw": "{{baseURL}}/api/post/9/allReactions",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
-								"marcopolo",
-								"following"
+								"post",
+								"9",
+								"allReactions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "react to comment",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"reactionType\" : \"SAD\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/comment/1/reaction",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"comment",
+								"1",
+								"reaction"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "unreact to comment",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/comment/1/reaction",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"comment",
+								"1",
+								"reaction"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "number of comment reactions",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"reactionType\" : \"SAD\"\r\n}"
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/comment/1/numberOfReactions",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"comment",
+								"1",
+								"numberOfReactions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "all comment reactions",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"reactionType\" : \"SAD\"\r\n}"
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/comment/1/allReactions",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"comment",
+								"1",
+								"allReactions"
 							]
 						}
 					},

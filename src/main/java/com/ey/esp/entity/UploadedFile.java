@@ -18,7 +18,7 @@ public class UploadedFile {
 	@Column(name = "size", nullable = false)
 	private Long size;
 
-	@Column(name = "filename", nullable = false)
+	@Column(name = "filename", nullable = false, unique = true)
 	private String filename;
 
 	@Column(name = "extension", nullable = false)

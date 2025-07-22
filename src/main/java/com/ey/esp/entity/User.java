@@ -57,6 +57,9 @@ public class User {
 	@JsonIgnore
 	private Set<Follow> following;            // who the user is following
 
+	@Column(name = "profile_image_url")
+	private String profileImageUrl;
+
 	public User() {
 	}
 
@@ -177,6 +180,14 @@ public class User {
 
 	public void setFollowing(Set<Follow> following) {
 		this.following = following;
+	}
+
+	public String getProfileImageUrl() {
+		return profileImageUrl;
+	}
+
+	public void setProfileImageUrl(String profileImageUrl) {
+		this.profileImageUrl = profileImageUrl;
 	}
 
 	@Override

@@ -5,8 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Responsive Layout Demo with Theme Switch</title>
   <link rel="stylesheet" th:href="@{/css/style.css}" />
+
 </head>
 <body>
+
+<header class="app-header">
+  <div class="container header-container">
+    <div class="logo">
+      <img src="/images/logo.png" alt="Logo" class="logo-img">
+      <span>EY Social Media</span>
+    </div>
+
+
+    <nav class="nav" id="navbar">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/about" class="nav-link">About</a>
+      <a href="/contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="button button-outline" id="switchThemeBtnHeader">Switch Theme</button>
+      <button class="menu-toggle" id="menuToggle">&#9776;</button>
+    </div>
+  </div>
+</header>
 
 <div class="container">
   <h1 class="text-center-mobile text-left fs-desktop-lg">Welcome to EY Social Media</h1>
@@ -39,13 +61,29 @@
   </div>
 
   <p class="text-center-mobile text-right fs-sm my-1">
-    Resize your browser to see the responsive effects.
+    We can resize the screen and buttons will scale with it.
   </p>
 
   <div class="my-3">
     <button class="button button-outline" id="switchThemeBtn">Switch Theme</button>
   </div>
 </div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const switchBtn = document.getElementById('switchThemeBtnHeader');
+    const menuToggle = document.getElementById('menuToggle');
+    const navbar = document.getElementById('navbar');
+
+    switchBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-theme');
+    });
+
+    menuToggle.addEventListener('click', () => {
+      navbar.classList.toggle('show');
+    });
+  });
+</script>
+
 
 <script>
   const switchBtn = document.getElementById('switchThemeBtn');
@@ -53,6 +91,49 @@
     document.body.classList.toggle('dark-theme');
   });
 </script>
+
+<footer class="app-footer">
+  <div class="container footer-grid">
+    <img src="/images/logo.png" alt="EY Logo" style="max-width: 220px; height: auto;" />
+
+  </div>
+
+    <div class="footer-nav">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/careers">Careers</a></li>
+        <li><a href="/blog">Blog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-nav">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="/help">Help Center</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>Email: info@eyserbia.rs</p>
+      <p>Phone: +381 11 123 456</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; EY Serbia</p>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>

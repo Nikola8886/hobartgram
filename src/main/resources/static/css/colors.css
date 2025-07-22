@@ -12,10 +12,10 @@
   --error: #dc3545;
   --warning: #ffc107;
   --bg-color: var(--ey-white);
-    --text-color: var(--ey-black);
-    --button-primary-bg: var(--ey-yellow);
-    --button-secondary-bg: var(--ey-blue);
-    --button-outline-border: var(--ey-blue);
+  --text-color: var(--ey-black);
+  --button-primary-bg: var(--ey-yellow);
+  --button-secondary-bg: var(--ey-blue);
+  -button-outline-border: var(--ey-blue);
 }
 
 .dark-theme {

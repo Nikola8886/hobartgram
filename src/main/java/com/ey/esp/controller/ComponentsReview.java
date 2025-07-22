@@ -8,6 +8,6 @@ public class ComponentsReview {
 
 	@GetMapping("/check")
 	public String homePage() {
-		return "home";  // Thymeleaf looks for resources/templates/home.html
+		return "home";
 	}
 }

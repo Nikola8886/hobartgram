@@ -46,6 +46,12 @@ public class CommentServiceImpl implements CommentService {
 	}
 
 	@Override
+	public Comment getCommentById(Integer id) {
+		return commentRepository.findById(id)
+			.orElseThrow(() -> new EntityNotFoundException("Comment not found"));
+	}
+
+	@Override
 	public Page<CommentRequest> getAllCommentsFromPost(Integer id, Pageable pageable) {
 		Post post = postRepository.findById(id)
 			.orElseThrow(() -> new EntityNotFoundException("Post not found"));

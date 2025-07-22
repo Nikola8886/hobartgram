@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface PostService {
+
 	Post createPost(PostRequest postRequest);
 
 	Page<Post> getAllPosts(Pageable pageable);
@@ -15,5 +16,4 @@ public interface PostService {
 	Post updatePost(Integer id, PostRequest postRequest);
 
 	String deletePost(Integer id);
-
 }

@@ -57,7 +57,8 @@ public class User {
 	@JsonIgnore
 	private Set<Follow> following;            // who the user is following
 
-	public User() {	}
+	public User() {
+	}
 
 	public User(Integer id, String username, String firstName, String lastName, String bio, String email, String password,
 				LocalDate birthdate, String address, String phoneNumber) {

@@ -2,10 +2,7 @@ package com.ey.esp.service;
 
 import com.ey.esp.dto.ReactionRequest;
 import com.ey.esp.dto.ReactionSummary;
-import com.ey.esp.entity.Comment;
-import com.ey.esp.entity.Post;
-import com.ey.esp.entity.Reaction;
-import com.ey.esp.entity.User;
+import com.ey.esp.entity.*;
 import com.ey.esp.enums.ReactionTargetType;
 import com.ey.esp.repository.ReactionRepository;
 import org.springframework.data.domain.Page;
@@ -13,6 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.function.Supplier;
 
 @Service
 public class ReactionServiceImpl implements ReactionService {
@@ -35,21 +33,19 @@ public class ReactionServiceImpl implements ReactionService {
 		switch (targetType) {
 			case POST -> {
 				Post post = postService.getPostById(id);
-				Optional<Reaction> optionalReaction = reactionRepository.findByUserAndPost(user, post);
-				if (optionalReaction.isPresent()) {
-					if (!checkAndUpdateIfReactionExists(reactionRepository, reactionRequest, optionalReaction.get()))
-						throw new IllegalArgumentException("You already reacted like this on this post");
-				} else
-					reactionRepository.save(new Reaction(reactionRequest.getReactionType(), user, post));
+				handleReaction(
+					reactionRequest,
+					() -> reactionRepository.findByUserAndPost(user, post),
+					() -> new Reaction(reactionRequest.getReactionType(), user, post)
+				);
 			}
 			case COMMENT -> {
 				Comment comment = commentService.getCommentById(id);
-				Optional<Reaction> optionalReaction = reactionRepository.findByUserAndComment(user, comment);
-				if (optionalReaction.isPresent()) {
-					if (!checkAndUpdateIfReactionExists(reactionRepository, reactionRequest, optionalReaction.get()))
-						throw new IllegalArgumentException("You already reacted like this on this comment");
-				} else
-					reactionRepository.save(new Reaction(reactionRequest.getReactionType(), user, comment));
+				handleReaction(
+					reactionRequest,
+					() -> reactionRepository.findByUserAndComment(user, comment),
+					() -> new Reaction(reactionRequest.getReactionType(), user, comment)
+				);
 			}
 			default -> throw new IllegalArgumentException("Unsupported target type");
 		}
@@ -105,14 +101,27 @@ public class ReactionServiceImpl implements ReactionService {
 			));
 	}
 
-
-	private boolean checkAndUpdateIfReactionExists(ReactionRepository reactionRepository, ReactionRequest reactionRequest, Reaction reaction) {
+	private boolean checkAndUpdateIfReactionExists(ReactionRequest reactionRequest, Reaction reaction) {
 		if (reaction.getReactionType() == reactionRequest.getReactionType())
 			return false;
 		else {                                                                                        // if the user changes the type of reaction
 			reaction.setReactionType(reactionRequest.getReactionType());
 			reactionRepository.save(reaction);
 			return true;
+		}
+	}
+
+	private void handleReaction(
+		ReactionRequest reactionRequest,
+		Supplier<Optional<Reaction>> findExistingReaction,
+		Supplier<Reaction> createNewReaction
+	) {
+		Optional<Reaction> existing = findExistingReaction.get();
+		if (existing.isPresent()) {
+			if (!checkAndUpdateIfReactionExists(reactionRequest, existing.get()))
+				throw new IllegalArgumentException("You already reacted like this on this target");
+		} else {
+			reactionRepository.save(createNewReaction.get());
 		}
 	}
 }

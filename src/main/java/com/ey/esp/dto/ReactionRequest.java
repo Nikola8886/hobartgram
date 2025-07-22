@@ -1,11 +1,11 @@
 package com.ey.esp.dto;
 
 import com.ey.esp.entity.ReactionType;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public class ReactionRequest {
 
-	@NotBlank
+	@NotNull
 	private ReactionType reactionType;
 
 	public ReactionType getReactionType() {

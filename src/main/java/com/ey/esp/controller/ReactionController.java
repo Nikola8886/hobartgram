@@ -46,24 +46,24 @@ public class ReactionController {
 		return ResponseEntity.ok(CustomResponse.successMessage("Unreacted successfully on comment " + commentId));
 	}
 
-	@GetMapping("post/{postId}/numberOfReactions")
+	@GetMapping("post/{postId}/number-of-reactions")
 	public ResponseEntity<CustomResponse<Integer>> getNumberOfPostReactions(@PathVariable Integer postId) {
 		Integer num = reactionService.getNumberOfPostReactions(postId);
 		return ResponseEntity.ok(CustomResponse.successOf(num, "Number of reactions on post " + postId + ": " + num));
 	}
 
-	@GetMapping("comment/{commentId}/numberOfReactions")
+	@GetMapping("comment/{commentId}/number-of-reactions")
 	public ResponseEntity<CustomResponse<Integer>> getNumberOfCommentReactions(@PathVariable Integer commentId) {
 		Integer num = reactionService.getNumberOfCommentReactions(commentId);
 		return ResponseEntity.ok(CustomResponse.successOf(num, "Number of reactions on comment " + commentId + ": " + num));
 	}
 
-	@GetMapping("/post/{postId}/allReactions")
+	@GetMapping("/post/{postId}/all-reactions")
 	public ResponseEntity<CustomResponse<Page<ReactionSummary>>> getAllPostReactions(@PathVariable Integer postId, @PageableDefault(size = 20) Pageable pageable) {
 		return ResponseEntity.ok(CustomResponse.successOf(reactionService.getPostReactions(postId, pageable), "Fetched post reactions successfully"));
 	}
 
-	@GetMapping("/comment/{commendId}/allReactions")
+	@GetMapping("/comment/{commendId}/all-reactions")
 	public ResponseEntity<CustomResponse<Page<ReactionSummary>>> getAllCommentReactions(@PathVariable Integer commendId, @PageableDefault(size = 20) Pageable pageable) {
 		return ResponseEntity.ok(CustomResponse.successOf(reactionService.getCommentReactions(commendId, pageable), "Fetched comment reactions successfully"));
 	}

@@ -19,13 +19,13 @@ public class FollowController {
 		this.followService = followService;
 	}
 
-	@PostMapping("/follow/{usernameToFollow}")
+	@PostMapping("/follow/{username-to-follow}")
 	public ResponseEntity<CustomResponse<Void>> followUser(@PathVariable String usernameToFollow) {
 		followService.followUser(usernameToFollow);
 		return ResponseEntity.ok(CustomResponse.successMessage("Successfully followed user " + usernameToFollow));
 	}
 
-	@DeleteMapping("/unfollow/{usernameToUnfollow}")
+	@DeleteMapping("/unfollow/{username-to-unfollow}")
 	public ResponseEntity<CustomResponse<Void>> unfollowUser(@PathVariable String usernameToUnfollow) {
 		followService.unfollowUser(usernameToUnfollow);
 		return ResponseEntity.ok(CustomResponse.successMessage("Successfully unfollowed user " + usernameToUnfollow));

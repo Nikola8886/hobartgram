@@ -16,12 +16,13 @@
     --button-primary-bg: var(--ey-yellow);
     --button-secondary-bg: var(--ey-blue);
     --button-outline-border: var(--ey-blue);
+}
     .dark-theme {
       --bg-color: var(--ey-black);
       --text-color: var(--ey-white);
       --button-primary-bg: var(--ey-blue);
       --button-secondary-bg: var(--ey-yellow);
       --button-outline-border: var(--ey-yellow);
-  }
 }
+
 

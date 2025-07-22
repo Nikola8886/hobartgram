@@ -36,7 +36,8 @@ public class ReactionServiceImpl implements ReactionService {
 				handleReaction(
 					reactionRequest,
 					() -> reactionRepository.findByUserAndPost(user, post),
-					() -> new Reaction(reactionRequest.getReactionType(), user, post)
+					() -> new Reaction(reactionRequest.getReactionType(), user, post),
+					targetType.getDisplayName()
 				);
 			}
 			case COMMENT -> {
@@ -44,7 +45,8 @@ public class ReactionServiceImpl implements ReactionService {
 				handleReaction(
 					reactionRequest,
 					() -> reactionRepository.findByUserAndComment(user, comment),
-					() -> new Reaction(reactionRequest.getReactionType(), user, comment)
+					() -> new Reaction(reactionRequest.getReactionType(), user, comment),
+					targetType.getDisplayName()
 				);
 			}
 			default -> throw new IllegalArgumentException("Unsupported target type");
@@ -114,12 +116,13 @@ public class ReactionServiceImpl implements ReactionService {
 	private void handleReaction(
 		ReactionRequest reactionRequest,
 		Supplier<Optional<Reaction>> findExistingReaction,
-		Supplier<Reaction> createNewReaction
+		Supplier<Reaction> createNewReaction,
+		String targetTypeString
 	) {
 		Optional<Reaction> existing = findExistingReaction.get();
 		if (existing.isPresent()) {
 			if (!checkAndUpdateIfReactionExists(reactionRequest, existing.get()))
-				throw new IllegalArgumentException("You already reacted like this on this target");
+				throw new IllegalArgumentException("You already reacted like this on this " + targetTypeString);
 		} else {
 			reactionRepository.save(createNewReaction.get());
 		}

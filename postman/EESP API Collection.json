@@ -558,15 +558,15 @@
 							"raw": "{\r\n    \"reactionType\" : \"SAD\"\r\n}"
 						},
 						"url": {
-							"raw": "{{baseURL}}/api/post/9/numberOfReactions",
+							"raw": "{{baseURL}}/api/post/11/number-of-reactions",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
 								"post",
-								"9",
-								"numberOfReactions"
+								"11",
+								"number-of-reactions"
 							]
 						}
 					},
@@ -588,15 +588,15 @@
 							"raw": "{\r\n    \"reactionType\" : \"SAD\"\r\n}"
 						},
 						"url": {
-							"raw": "{{baseURL}}/api/post/9/allReactions",
+							"raw": "{{baseURL}}/api/post/11/all-reactions",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
 								"post",
-								"9",
-								"allReactions"
+								"11",
+								"all-reactions"
 							]
 						}
 					},
@@ -673,15 +673,15 @@
 							"raw": "{\r\n    \"reactionType\" : \"SAD\"\r\n}"
 						},
 						"url": {
-							"raw": "{{baseURL}}/api/comment/1/numberOfReactions",
+							"raw": "{{baseURL}}/api/comment/4/number-of-reactions",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
 								"comment",
-								"1",
-								"numberOfReactions"
+								"4",
+								"number-of-reactions"
 							]
 						}
 					},
@@ -703,15 +703,15 @@
 							"raw": "{\r\n    \"reactionType\" : \"SAD\"\r\n}"
 						},
 						"url": {
-							"raw": "{{baseURL}}/api/comment/1/allReactions",
+							"raw": "{{baseURL}}/api/comment/4/all-reactions",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
 								"comment",
-								"1",
-								"allReactions"
+								"4",
+								"all-reactions"
 							]
 						}
 					},

@@ -384,7 +384,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"postId\": 21,\r\n  \"content\": \"i on se njoj svidja\"\r\n}",
+							"raw": "{\r\n  \"postId\": 17,\r\n  \"content\": \"newnew\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -413,7 +413,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:8080/api/comments",
+							"raw": "http://localhost:8080/api/comments/post/17",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -421,7 +421,9 @@
 							"port": "8080",
 							"path": [
 								"api",
-								"comments"
+								"comments",
+								"post",
+								"17"
 							]
 						}
 					},
@@ -433,7 +435,7 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:8080/api/comments/2",
+							"raw": "http://localhost:8080/api/comments/delete/2",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -442,6 +444,7 @@
 							"path": [
 								"api",
 								"comments",
+								"delete",
 								"2"
 							]
 						}
@@ -451,14 +454,11 @@
 				{
 					"name": "Update Comment",
 					"request": {
-						"auth": {
-							"type": "bearer"
-						},
-						"method": "PUT",
+						"method": "PATCH",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"content\": \"Updated comment text\",\r\n  \"postId\": 5,\r\n  \"postContent\": \"Optional – this is ignored on update\"\r\n}\r\n\r\n\r\n",
+							"raw": "{\r\n    \"content\" : \"Test\",\r\n    \"postId\" :  17\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -466,7 +466,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8080/api/comments/5",
+							"raw": "http://localhost:8080/api/comments/update/4",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -475,7 +475,8 @@
 							"path": [
 								"api",
 								"comments",
-								"5"
+								"update",
+								"4"
 							]
 						}
 					},

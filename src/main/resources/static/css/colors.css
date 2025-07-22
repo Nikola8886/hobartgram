@@ -1,0 +1,27 @@
+:root {
+  --ey-yellow: #FFD900;
+  --ey-black: #1C1C1C;
+  --ey-white: #FFFFFF;
+  --ey-light-gray: #F5F5F5;
+  --ey-dark-gray: #4A4A4A;
+  --ey-blue: #0072CE;
+  --ey-link-hover: #005999;
+  --ey-border: #E0E0E0;
+
+  --success: #28a745;
+  --error: #dc3545;
+  --warning: #ffc107;
+  --bg-color: var(--ey-white);
+    --text-color: var(--ey-black);
+    --button-primary-bg: var(--ey-yellow);
+    --button-secondary-bg: var(--ey-blue);
+    --button-outline-border: var(--ey-blue);
+}
+
+.dark-theme {
+      --bg-color: var(--ey-black);
+      --text-color: var(--ey-white);
+      --button-primary-bg: var(--ey-blue);
+      --button-secondary-bg: var(--ey-yellow);
+      --button-outline-border: var(--ey-yellow);
+}

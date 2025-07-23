@@ -25,6 +25,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.stream.Collectors;
 
@@ -35,13 +36,16 @@ public class UserServiceImpl implements UserService {
 	private final AuthenticationManager authenticationManager;
 	private final PasswordEncoder passwordEncoder;
 	private final ModelMapper modelMapper;
+	private final FileUploadService fileUploadService;
 
 	@Autowired
-	public UserServiceImpl(UserRepository userRepository, AuthenticationManager authenticationManager, PasswordEncoder passwordEncoder, ModelMapper modelMapper) {
+	public UserServiceImpl(UserRepository userRepository, AuthenticationManager authenticationManager,
+						   PasswordEncoder passwordEncoder, ModelMapper modelMapper, FileUploadService fileUploadService) {
 		this.userRepository = userRepository;
 		this.authenticationManager = authenticationManager;
 		this.passwordEncoder = passwordEncoder;
 		this.modelMapper = modelMapper;
+		this.fileUploadService = fileUploadService;
 	}
 
 	@Override
@@ -124,6 +128,18 @@ public class UserServiceImpl implements UserService {
 		return userRepository.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName())
 			.orElseThrow(() -> new IllegalStateException("Could not find current user, try logging in again"));
 	}
+
+	@Override
+	public String uploadProfileImage(MultipartFile file) {
+		User user = getCurrentAuthenticatedUser();
+		String imageUrl = fileUploadService.uploadFile(file, user);
+
+		user.setProfileImageUrl(imageUrl);
+		userRepository.save(user);
+
+		return imageUrl;
+	}
+
 
 	public void checkForRequestBodyErrors(BindingResult result) {
 		if (result.hasErrors()) {

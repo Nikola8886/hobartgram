@@ -16,6 +16,7 @@ import com.ey.esp.service.UserService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
@@ -66,5 +67,10 @@ public class UserController {
 	public ResponseEntity<CustomResponse<User>> me() {
 		User user = userService.getCurrentAuthenticatedUser();
 		return ResponseEntity.ok(CustomResponse.successOf(user, "Fetched user " + user.getUsername()));
+	}
+
+	@PostMapping("/user/profile-image")
+	public ResponseEntity<CustomResponse<Void>> uploadImage(@RequestParam("file") MultipartFile file) {
+		return ResponseEntity.ok(CustomResponse.successMessage("Profile picture set successfully, url: " + userService.uploadProfileImage(file)));
 	}
 }

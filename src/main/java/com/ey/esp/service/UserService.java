@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.multipart.MultipartFile;
 
 public interface UserService {
 
@@ -26,4 +27,6 @@ public interface UserService {
 	User getUserByUsername(String username);
 
 	User getCurrentAuthenticatedUser();
+
+	String uploadProfileImage(MultipartFile file);
 }

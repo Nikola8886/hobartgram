@@ -1,6 +1,7 @@
 package com.ey.esp.service;
 
 import com.ey.esp.dto.PatchUserRequest;
+import com.ey.esp.entity.UploadedFile;
 import jakarta.persistence.EntityNotFoundException;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -130,18 +131,39 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public String uploadProfileImage(MultipartFile file) {
+	public String uploadAndSetProfileImage(MultipartFile file) {
 		User user = getCurrentAuthenticatedUser();
 		String imageUrl = fileUploadService.uploadFile(file, user);
-
 		user.setProfileImageUrl(imageUrl);
 		userRepository.save(user);
 
 		return imageUrl;
 	}
 
+	@Override
+	public Page<UploadedFile> getAllUploadedFiles(Pageable pageable) {
+		return fileUploadService.getUploadedFiles(pageable);
+	}
 
-	public void checkForRequestBodyErrors(BindingResult result) {
+	@Override
+	public void updateProfileImage(String imageUrl) {
+		User user = getCurrentAuthenticatedUser();
+		fileUploadService.checkIfUrlExists(imageUrl);
+
+		user.setProfileImageUrl(imageUrl);
+		userRepository.save(user);
+	}
+
+	@Override
+	public void deleteProfileImage() {
+		User user = getCurrentAuthenticatedUser();
+		if (user.getProfileImageUrl() != null) {
+			user.setProfileImageUrl(null);
+			userRepository.save(user);
+		}
+	}
+
+	private void checkForRequestBodyErrors(BindingResult result) {
 		if (result.hasErrors()) {
 			String errors = result.getAllErrors().stream()
 				.map(ObjectError::getDefaultMessage)

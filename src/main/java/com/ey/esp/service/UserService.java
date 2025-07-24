@@ -3,6 +3,7 @@ package com.ey.esp.service;
 import com.ey.esp.dto.LoginRequest;
 import com.ey.esp.dto.PatchUserRequest;
 import com.ey.esp.dto.RegisterRequest;
+import com.ey.esp.entity.UploadedFile;
 import com.ey.esp.entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.data.domain.Page;
@@ -28,5 +29,11 @@ public interface UserService {
 
 	User getCurrentAuthenticatedUser();
 
-	String uploadProfileImage(MultipartFile file);
+	String uploadAndSetProfileImage(MultipartFile file);
+
+	Page<UploadedFile>  getAllUploadedFiles(Pageable pageable);
+
+	void updateProfileImage(String imageUrl);
+
+	void deleteProfileImage();
 }

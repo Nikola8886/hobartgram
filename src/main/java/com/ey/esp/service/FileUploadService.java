@@ -4,6 +4,9 @@ import com.ey.esp.configuration.S3Properties;
 import com.ey.esp.entity.UploadedFile;
 import com.ey.esp.entity.User;
 import com.ey.esp.repository.UploadedFileRepository;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import software.amazon.awssdk.core.sync.RequestBody;
@@ -12,20 +15,18 @@ import software.amazon.awssdk.services.s3.model.GetUrlRequest;
 import software.amazon.awssdk.services.s3.model.ObjectCannedACL;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
 public class FileUploadService {
 
 	private final String bucketName;
-
 	private final S3Client s3Client;
-
 	private final S3Properties s3Properties;
-
 	private final UploadedFileRepository uploadedFileRepository;
 
-	public FileUploadService(S3Client s3Client,  S3Properties s3Properties,  UploadedFileRepository uploadedFileRepository) {
+	public FileUploadService(S3Client s3Client, S3Properties s3Properties, UploadedFileRepository uploadedFileRepository) {
 		this.s3Client = s3Client;
 		this.s3Properties = s3Properties;
 		this.uploadedFileRepository = uploadedFileRepository;
@@ -33,12 +34,16 @@ public class FileUploadService {
 	}
 
 	public String uploadFile(MultipartFile file, User user) {
-		// 1. Create a unique filename (e.g. UUID + original name)
+		// Create a unique filename (e.g. UUID + original name)
 		String originalFilename = file.getOriginalFilename();
 		String extension = getExtension(originalFilename);
 		String uniqueFilename = UUID.randomUUID() + "." + extension;
 
-		// 2. Upload to S3
+		Optional<UploadedFile> existingUploadedFile = uploadedFileRepository.findByUploadedByAndFilenameAndSize(user, originalFilename, file.getSize());
+		if (existingUploadedFile.isPresent())
+			return existingUploadedFile.get().getUrl();
+
+		// Upload to S3
 		PutObjectRequest request = PutObjectRequest.builder()
 			.bucket(bucketName)
 			.storageClass(s3Properties.getStorageClass())
@@ -56,9 +61,18 @@ public class FileUploadService {
 
 			return url;
 		} catch (Exception e) {
-			throw new RuntimeException("Failed to get URL of uploaded file", e);
+			throw new RuntimeException("Failed to get the URL of the uploaded file", e);
 		}
 
+	}
+
+	public Page<UploadedFile> getUploadedFiles(Pageable pageable) {
+		return uploadedFileRepository.findAll(pageable);
+	}
+
+	public void checkIfUrlExists(String url) {
+		if (uploadedFileRepository.findByUrl(url).isEmpty())
+			throw new EntityNotFoundException("File with url " + url + " does not exist");
 	}
 
 	private String getExtension(String filename) {

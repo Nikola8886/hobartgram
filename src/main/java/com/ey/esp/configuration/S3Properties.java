@@ -17,6 +17,7 @@ public class S3Properties {
 	public String getAccessKey() {
 		return accessKey;
 	}
+
 	public void setAccessKey(String accessKey) {
 		this.accessKey = accessKey;
 	}
@@ -24,6 +25,7 @@ public class S3Properties {
 	public String getSecretKey() {
 		return secretKey;
 	}
+
 	public void setSecretKey(String secretKey) {
 		this.secretKey = secretKey;
 	}
@@ -31,6 +33,7 @@ public class S3Properties {
 	public String getBucketName() {
 		return bucketName;
 	}
+
 	public void setBucketName(String bucketName) {
 		this.bucketName = bucketName;
 	}
@@ -38,6 +41,7 @@ public class S3Properties {
 	public String getRegion() {
 		return region;
 	}
+
 	public void setRegion(String region) {
 		this.region = region;
 	}
@@ -45,6 +49,7 @@ public class S3Properties {
 	public String getEndpoint() {
 		return endpoint;
 	}
+
 	public void setEndpoint(String endpoint) {
 		this.endpoint = endpoint;
 	}

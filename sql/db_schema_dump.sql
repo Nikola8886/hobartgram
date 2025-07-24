@@ -112,3 +112,25 @@ CREATE TABLE `reactions`
 	CONSTRAINT `FK49rifnmyo1sd243acaysemlbw` FOREIGN KEY (`comment_id`) REFERENCES `comments` (`id`) ON DELETE CASCADE,
 	CONSTRAINT `FKqmewaibcp5bxtlqxc2cawhuln` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+--
+-- Table structure for table `uploaded_files`
+--
+
+DROP TABLE IF EXISTS `uploaded_files`;
+
+CREATE TABLE `uploaded_files`
+(
+	`id`          bigint       NOT NULL AUTO_INCREMENT,
+	`extension`   varchar(255) NOT NULL,
+	`filename`    varchar(255) NOT NULL,
+	`size`        bigint       NOT NULL,
+	`uploaded_at` datetime(6) NOT NULL,
+	`url`         varchar(255) NOT NULL,
+	`uploaded_by` int DEFAULT NULL,
+	PRIMARY KEY (`id`),
+	UNIQUE KEY `UKmaaiyfj998c9s7maf4surfq7a` (`url`),
+	KEY           `FKgneoxxht5xb6ebn8rno4g5a37` (`uploaded_by`),
+	CONSTRAINT `FKgneoxxht5xb6ebn8rno4g5a37` FOREIGN KEY (`uploaded_by`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

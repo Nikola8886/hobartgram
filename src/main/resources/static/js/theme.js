@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const switchBtnHeader = document.getElementById('switchThemeBtnHeader');
+  const switchBtnFooter = document.getElementById('switchThemeBtnFooter');
   const switchBtn = document.getElementById('switchThemeBtn');
   const menuToggle = document.getElementById('menuToggle');
   const navbar = document.getElementById('navbar');
 
-  if (switchBtnHeader) {
-    switchBtnHeader.addEventListener('click', () => {
+  if (switchBtnFooter) {
+    switchBtnFooter.addEventListener('click', () => {
       document.body.classList.toggle('dark-theme');
     });
   }

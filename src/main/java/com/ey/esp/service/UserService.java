@@ -31,7 +31,7 @@ public interface UserService {
 
 	String uploadAndSetProfileImage(MultipartFile file);
 
-	Page<UploadedFile>  getAllUploadedFiles(Pageable pageable);
+	Page<UploadedFile> getAllUploadedFiles(Pageable pageable);
 
 	void updateProfileImage(String imageUrl);
 

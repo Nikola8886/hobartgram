@@ -20,7 +20,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"username\" : \"marcopolo\",\r\n    \"password\" : \"testiranje2\"\r\n}",
+							"raw": "{\r\n    \"username\" : \"ivannn\",\r\n    \"password\" : \"ivanman9\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -712,6 +712,129 @@
 								"comment",
 								"4",
 								"all-reactions"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "S3 Tebi",
+			"item": [
+				{
+					"name": "profile image upload",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/user/profile-image",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"user",
+								"profile-image"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "all uploaded files",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/users/all-uploaded-files",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"all-uploaded-files"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update profile image",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"imageUrl\" : \"http://s3.tebi.io/socialnetwork-media/d317eee4-2dfa-4ba8-bc27-a02bc6b115b3.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/user/update-profile-image",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"user",
+								"update-profile-image"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete profile image",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Users/WF916RN/Downloads/abstract-purple-topo.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/user/profile-image",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"user",
+								"profile-image"
 							]
 						}
 					},

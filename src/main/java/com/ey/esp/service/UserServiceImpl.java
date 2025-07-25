@@ -1,6 +1,7 @@
 package com.ey.esp.service;
 
 import com.ey.esp.dto.PatchUserRequest;
+import com.ey.esp.entity.UploadedFile;
 import jakarta.persistence.EntityNotFoundException;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +26,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.stream.Collectors;
 
@@ -35,13 +37,16 @@ public class UserServiceImpl implements UserService {
 	private final AuthenticationManager authenticationManager;
 	private final PasswordEncoder passwordEncoder;
 	private final ModelMapper modelMapper;
+	private final FileUploadService fileUploadService;
 
 	@Autowired
-	public UserServiceImpl(UserRepository userRepository, AuthenticationManager authenticationManager, PasswordEncoder passwordEncoder, ModelMapper modelMapper) {
+	public UserServiceImpl(UserRepository userRepository, AuthenticationManager authenticationManager,
+						   PasswordEncoder passwordEncoder, ModelMapper modelMapper, FileUploadService fileUploadService) {
 		this.userRepository = userRepository;
 		this.authenticationManager = authenticationManager;
 		this.passwordEncoder = passwordEncoder;
 		this.modelMapper = modelMapper;
+		this.fileUploadService = fileUploadService;
 	}
 
 	@Override
@@ -125,7 +130,40 @@ public class UserServiceImpl implements UserService {
 			.orElseThrow(() -> new IllegalStateException("Could not find current user, try logging in again"));
 	}
 
-	public void checkForRequestBodyErrors(BindingResult result) {
+	@Override
+	public String uploadAndSetProfileImage(MultipartFile file) {
+		User user = getCurrentAuthenticatedUser();
+		String imageUrl = fileUploadService.uploadFile(file, user);
+		user.setProfileImageUrl(imageUrl);
+		userRepository.save(user);
+
+		return imageUrl;
+	}
+
+	@Override
+	public Page<UploadedFile> getAllUploadedFiles(Pageable pageable) {
+		return fileUploadService.getUploadedFiles(pageable);
+	}
+
+	@Override
+	public void updateProfileImage(String imageUrl) {
+		User user = getCurrentAuthenticatedUser();
+		fileUploadService.checkIfUrlExists(imageUrl);
+
+		user.setProfileImageUrl(imageUrl);
+		userRepository.save(user);
+	}
+
+	@Override
+	public void deleteProfileImage() {
+		User user = getCurrentAuthenticatedUser();
+		if (user.getProfileImageUrl() != null) {
+			user.setProfileImageUrl(null);
+			userRepository.save(user);
+		}
+	}
+
+	private void checkForRequestBodyErrors(BindingResult result) {
 		if (result.hasErrors()) {
 			String errors = result.getAllErrors().stream()
 				.map(ObjectError::getDefaultMessage)

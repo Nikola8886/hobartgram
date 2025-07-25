@@ -1,7 +1,7 @@
 package com.ey.esp.controller;
 
-import com.ey.esp.dto.CustomResponse;
-import com.ey.esp.dto.PatchUserRequest;
+import com.ey.esp.dto.*;
+import com.ey.esp.entity.UploadedFile;
 import com.ey.esp.entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -10,12 +10,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import com.ey.esp.dto.LoginRequest;
-import com.ey.esp.dto.RegisterRequest;
 import com.ey.esp.service.UserService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
@@ -66,5 +65,28 @@ public class UserController {
 	public ResponseEntity<CustomResponse<User>> me() {
 		User user = userService.getCurrentAuthenticatedUser();
 		return ResponseEntity.ok(CustomResponse.successOf(user, "Fetched user " + user.getUsername()));
+	}
+
+	@PostMapping("/user/profile-image")
+	public ResponseEntity<CustomResponse<Void>> uploadAndSetProfileImage(@RequestParam("file") MultipartFile file) {
+		return ResponseEntity.ok(CustomResponse.successMessage("Profile picture set successfully, url: " + userService.uploadAndSetProfileImage(file)));
+	}
+
+	@GetMapping("/users/all-uploaded-files")
+	public ResponseEntity<CustomResponse<Page<UploadedFile>>> getAllUploadedFiles(@PageableDefault(size = 15) Pageable pageable) {
+		return ResponseEntity.ok(CustomResponse
+			.successOf(userService.getAllUploadedFiles(pageable), "All uploaded files fetched successfully"));
+	}
+
+	@PatchMapping("/user/update-profile-image")
+	public ResponseEntity<CustomResponse<Void>> updateProfileImageWithUrl(@RequestBody ImageUrlDto imageUrlDto) {
+		userService.updateProfileImage(imageUrlDto.getImageUrl());
+		return ResponseEntity.ok(CustomResponse.successMessage("Profile picture updated successfully, url: " + imageUrlDto.getImageUrl()));
+	}
+
+	@DeleteMapping("/user/profile-image")
+	public ResponseEntity<CustomResponse<Void>> deleteProfileImage() {
+		userService.deleteProfileImage();
+		return ResponseEntity.ok(CustomResponse.successMessage("Profile picture deleted successfully"));
 	}
 }

@@ -78,6 +78,8 @@ public class UserServiceImpl implements UserService {
 		checkForRequestBodyErrors(result);
 		if (userRepository.findByUsername(registerRequest.getUsername()).isPresent())
 			throw new IllegalStateException("Username is already taken");
+		if (userRepository.findByEmail(registerRequest.getEmail()).isPresent())
+			throw new IllegalStateException("Email is already taken");
 
 		User user = modelMapper.map(registerRequest, User.class);
 		user.setPassword(passwordEncoder.encode(registerRequest.getPassword()));

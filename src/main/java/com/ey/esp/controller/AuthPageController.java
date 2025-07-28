@@ -1,6 +1,7 @@
 package com.ey.esp.controller;
 
 import com.ey.esp.dto.LoginRequest;
+import com.ey.esp.dto.RegisterRequest;
 import com.ey.esp.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -28,15 +29,34 @@ public class AuthPageController {
 
 	@PostMapping("/login-form")
 	public String handleLogin(@Valid @ModelAttribute("loginRequest") LoginRequest loginRequest,
-							  Model model, BindingResult result, HttpServletRequest request) {
-		if (result.hasErrors()) {
-			return "login";
-		}
+							  BindingResult result, Model model, HttpServletRequest request) {
+//		if (result.hasErrors()) {
+//			return "login";
+//		}
 		try {
 			userService.loginUser(loginRequest, result, request);
 		} catch (RuntimeException e) {
 			model.addAttribute("loginError", e.getMessage());
 			return "login";
+		}
+
+		return "redirect:/check";
+	}
+
+	@GetMapping("/register")
+	public String showRegisterPage(Model model) {
+		model.addAttribute("registerRequest", new RegisterRequest());
+		return "register";
+	}
+
+	@PostMapping("/register-form")
+	public String handleRegister(@Valid @ModelAttribute("registerRequest") RegisterRequest registerRequest,
+							  BindingResult result, Model model) {
+		try {
+			userService.registerUser(registerRequest, result);
+		} catch (RuntimeException e) {
+			model.addAttribute("registerError", e.getMessage());
+			return "register";
 		}
 
 		return "redirect:/check";

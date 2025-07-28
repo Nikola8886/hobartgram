@@ -38,7 +38,6 @@ public class SecurityConfig {
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.authorizeHttpRequests(
 				auth -> auth.requestMatchers("/api/register", "/api/login").permitAll().anyRequest().authenticated())
-			.csrf(csrf -> csrf.disable()).formLogin(form -> form.disable())
 			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.ALWAYS))
 			.httpBasic(Customizer.withDefaults())
 			.logout(logout -> logout.logoutUrl("/api/logout").invalidateHttpSession(true).clearAuthentication(true)

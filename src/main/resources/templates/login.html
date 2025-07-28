@@ -7,14 +7,27 @@
 </head>
 <body>
 
-<form th:action="@{/login-form}" th:object="${loginRequest}" method="post">
-  <input type="text" required th:field="*{username}"/>
-  <input type="password" required th:field="*{password}"/>
+<div class="container">
+  <h1>Log in</h1>
+  <form th:action="@{login-form}" th:object="${loginRequest}" method="post">
+    <div>
+      <label for="username">Username:</label>
+      <input type="text" id="username" required th:field="*{username}" />
+    </div>
+    <div>
+      <label for="password">Password:</label>
+      <input type="password" id="password" required th:field="*{password}" />
+    </div>
+    <br>
 
-  <div th:if="${loginError}" style="color: var(--error);" th:text="${loginError}"></div>
-  <br>
-  <button class="button-primary" type="submit">Login</button>
-</form>
+    <div th:if="${loginError}" style="color: var(--error);" th:text="${loginError}"></div>
+    <br>
+    <button class="button button-primary" type="submit">Login</button>
+    <br><br>
+
+    <p> Don't have an account? <a th:href="@{register}"> Register </a></p>
+  </form>
+</div>
 
 </body>
 </html>

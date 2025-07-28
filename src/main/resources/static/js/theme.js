@@ -4,12 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuToggle = document.getElementById('menuToggle');
   const navbar = document.getElementById('navbar');
 
-  if (switchBtnFooter) {
-    switchBtnFooter.addEventListener('click', () => {
-      document.body.classList.toggle('dark-theme');
-    });
-  }
-
   if (switchBtn) {
     switchBtn.addEventListener('click', () => {
       document.body.classList.toggle('dark-theme');

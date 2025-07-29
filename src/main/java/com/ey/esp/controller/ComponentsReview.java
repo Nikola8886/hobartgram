@@ -28,7 +28,7 @@ public class ComponentsReview {
 		List<Post> posts = postService.getAllPostsUnpaged();
 		model.addAttribute("posts", posts);
 
-		boolean isLoggedIn = false;
+		boolean isLoggedIn = true;
 		model.addAttribute("isLoggedIn", isLoggedIn);
 
 		return "index";

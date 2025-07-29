@@ -42,7 +42,6 @@ public class PostServiceImpl implements PostService {
 	}
 
 	@Override
-	@PreAuthorize("@postSecurity.isPostOwner(#id)")
 	public Post getPostById(Integer id) {
 		return postRepository.findById(id)
 			.orElseThrow(() -> new EntityNotFoundException("Post with given ID not found"));

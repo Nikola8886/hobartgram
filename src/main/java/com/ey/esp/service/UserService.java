@@ -3,13 +3,13 @@ package com.ey.esp.service;
 import com.ey.esp.dto.LoginRequest;
 import com.ey.esp.dto.PatchUserRequest;
 import com.ey.esp.dto.RegisterRequest;
+import com.ey.esp.entity.UploadedFile;
 import com.ey.esp.entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.validation.BindingResult;
-
-import java.util.Optional;
+import org.springframework.web.multipart.MultipartFile;
 
 public interface UserService {
 
@@ -25,9 +25,15 @@ public interface UserService {
 
 	void deleteUser(HttpServletRequest request);
 
-	Optional<User> getUserByUsername(String username);
+	User getUserByUsername(String username);
 
-	User getSelf();
+	User getCurrentAuthenticatedUser();
 
-	Optional<User> getCurrentAuthenticatedUser();
+	String uploadAndSetProfileImage(MultipartFile file);
+
+	Page<UploadedFile> getAllUploadedFiles(Pageable pageable);
+
+	void updateProfileImage(String imageUrl);
+
+	void deleteProfileImage();
 }

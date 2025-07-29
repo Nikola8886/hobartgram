@@ -1,0 +1,27 @@
+<div th:fragment="postList" xmlns:th="http://www.w3.org/1999/xhtml">
+  <div class="container">
+    <h1>All Posts</h1>
+
+
+    <!-- Posts Loop -->
+    <div class="posts-grid" th:if="${posts != null}">
+      <div class="post-card" th:each="post : ${posts}">
+        <p class="author"><span th:text="${post.createdBy.username}">Author</span></p>
+        <p class="content" th:text="${post.content}">Post content here</p>
+
+        <!-- Button container -->
+        <div class="actions" th:if="${isLoggedIn}">
+          <a th:href="@{'/posts/edit/' + ${post.id}}" class="button-primary small-btn">Edit</a>
+          <form th:action="@{'/posts/delete/' + ${post.id}}" method="post" class="delete-form">
+            <button type="submit" class="button-secondary">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+      <!-- Show a message if there are no posts -->
+    <div th:if="${posts == null or #lists.isEmpty(posts)}">
+      <p>No posts to show.</p>
+    </div>
+  </div>
+</div>

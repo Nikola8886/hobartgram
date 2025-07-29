@@ -11,6 +11,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class PostServiceImpl implements PostService {
 
@@ -73,5 +75,9 @@ public class PostServiceImpl implements PostService {
 				.getAuthentication()
 				.getName()
 		).orElseThrow(() -> new EntityNotFoundException("Authenticated user not found in database"));
+	}
+	@Override
+	public List<Post> getAllPostsUnpaged() {
+		return postRepository.findAll();
 	}
 }

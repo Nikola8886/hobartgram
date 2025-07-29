@@ -29,7 +29,7 @@ public class PostController {
 	@GetMapping("/{id}")
 	public ResponseEntity<CustomResponse<Post>> getPostById(@PathVariable Integer id) {
 		Post post = postService.getPostById(id);
-		return ResponseEntity.ok(CustomResponse.successOf(post,  "Fetched post successfully"));
+		return ResponseEntity.ok(CustomResponse.successOf(post, "Fetched post successfully"));
 	}
 
 	@PostMapping

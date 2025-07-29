@@ -3,6 +3,7 @@ package com.ey.esp.service;
 import com.ey.esp.dto.LoginRequest;
 import com.ey.esp.dto.PatchUserRequest;
 import com.ey.esp.dto.RegisterRequest;
+import com.ey.esp.dto.UserProfileDto;
 import com.ey.esp.entity.UploadedFile;
 import com.ey.esp.entity.User;
 import jakarta.servlet.http.HttpServletRequest;
@@ -36,4 +37,6 @@ public interface UserService {
 	void updateProfileImage(String imageUrl);
 
 	void deleteProfileImage();
+
+	public UserProfileDto getUserProfileDtoByUsername(String username);
 }

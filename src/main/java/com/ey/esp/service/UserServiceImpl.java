@@ -1,6 +1,7 @@
 package com.ey.esp.service;
 
 import com.ey.esp.dto.PatchUserRequest;
+import com.ey.esp.dto.UserProfileDto;
 import com.ey.esp.entity.UploadedFile;
 import jakarta.persistence.EntityNotFoundException;
 import org.modelmapper.ModelMapper;
@@ -60,10 +61,15 @@ public class UserServiceImpl implements UserService {
 				)
 			);
 
+			HttpSession oldSession = request.getSession(false);
+			if (oldSession != null) {
+				oldSession.invalidate();
+			}
+			HttpSession newSession = request.getSession(true);
+
 			SecurityContextHolder.getContext().setAuthentication(authentication);
 
-			HttpSession session = request.getSession(true);
-			session.setAttribute(
+			newSession.setAttribute(
 				HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
 				SecurityContextHolder.getContext()
 			);
@@ -163,6 +169,12 @@ public class UserServiceImpl implements UserService {
 			user.setProfileImageUrl(null);
 			userRepository.save(user);
 		}
+	}
+
+	@Override
+	public UserProfileDto getUserProfileDtoByUsername(String username) {
+		User user = getUserByUsername(username);
+		return new UserProfileDto(user.getUsername(), user.getProfileImageUrl());
 	}
 
 	private void checkForRequestBodyErrors(BindingResult result) {

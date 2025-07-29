@@ -11,6 +11,7 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -24,9 +25,11 @@ import jakarta.servlet.http.HttpServletResponse;
 public class SecurityConfig {
 
 	private final UserDetailsServiceImpl userDetailsService;
+	private final ObjectMapper objectMapper;
 
-	public SecurityConfig(UserDetailsServiceImpl userDetailsService) {
+	public SecurityConfig(UserDetailsServiceImpl userDetailsService, ObjectMapper objectMapper) {
 		this.userDetailsService = userDetailsService;
+		this.objectMapper = objectMapper;
 	}
 
 	@Bean
@@ -37,12 +40,20 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.authorizeHttpRequests(
-				auth -> auth.requestMatchers("/api/register", "/api/login").permitAll().anyRequest().authenticated())
-			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.ALWAYS))
-			.httpBasic(Customizer.withDefaults())
-			.logout(logout -> logout.logoutUrl("/api/logout").invalidateHttpSession(true).clearAuthentication(true)
+				auth -> auth
+					.requestMatchers("/api/register", "/api/login",
+						"/", "/login", "login-form", "/register", "register-form", "/css/**", "/js/**", "/images/**")
+					.permitAll().anyRequest().authenticated())
+			.formLogin(form -> form
+				.loginPage("/login")
+				.defaultSuccessUrl("/", true)
+				.permitAll()
+			)
+			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
+			.httpBasic(AbstractHttpConfigurer::disable)
+			.logout(logout -> logout
+				.logoutUrl("/api/logout").invalidateHttpSession(true).clearAuthentication(true)
 				.logoutSuccessHandler((request, response, authentication) -> {
-					ObjectMapper objectMapper = new ObjectMapper();
 					response.setContentType("application/json");
 
 					if (authentication == null) {

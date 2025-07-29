@@ -4,7 +4,10 @@ import com.ey.esp.dto.LoginRequest;
 import com.ey.esp.dto.RegisterRequest;
 import com.ey.esp.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -22,7 +25,10 @@ public class AuthPageController {
 	}
 
 	@GetMapping("/login")
-	public String showLoginPage(Model model){
+	public String showLoginPage(Model model, Authentication authentication) {
+		if (authentication != null && authentication.isAuthenticated()) {
+			return "redirect:/";
+		}
 		model.addAttribute("loginRequest", new LoginRequest());
 		return "login";
 	}
@@ -30,9 +36,6 @@ public class AuthPageController {
 	@PostMapping("/login-form")
 	public String handleLogin(@Valid @ModelAttribute("loginRequest") LoginRequest loginRequest,
 							  BindingResult result, Model model, HttpServletRequest request) {
-//		if (result.hasErrors()) {
-//			return "login";
-//		}
 		try {
 			userService.loginUser(loginRequest, result, request);
 		} catch (RuntimeException e) {
@@ -40,18 +43,21 @@ public class AuthPageController {
 			return "login";
 		}
 
-		return "redirect:/check";
+		return "redirect:/home";
 	}
 
 	@GetMapping("/register")
-	public String showRegisterPage(Model model) {
+	public String showRegisterPage(Model model, Authentication authentication) {
+		if (authentication != null && authentication.isAuthenticated()) {
+			return "redirect:/";
+		}
 		model.addAttribute("registerRequest", new RegisterRequest());
 		return "register";
 	}
 
 	@PostMapping("/register-form")
 	public String handleRegister(@Valid @ModelAttribute("registerRequest") RegisterRequest registerRequest,
-							  BindingResult result, Model model) {
+								 BindingResult result, Model model) {
 		try {
 			userService.registerUser(registerRequest, result);
 		} catch (RuntimeException e) {
@@ -59,6 +65,18 @@ public class AuthPageController {
 			return "register";
 		}
 
-		return "redirect:/check";
+		return "redirect:/home";
 	}
+
+	@PostMapping("/logout")
+	public String logoutUser(HttpServletRequest request) {
+		HttpSession session = request.getSession(false);
+		if (session != null) {
+			session.invalidate();
+		}
+		SecurityContextHolder.clearContext();
+
+		return "redirect:/";
+	}
+
 }

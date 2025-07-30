@@ -18,7 +18,7 @@ public class ComponentsReview {
 		this.postService = postService;
 	}
 
-	@GetMapping("/check")
+	@GetMapping("/home")
 	public String homePage() {
 		return "home";
 	}
@@ -32,5 +32,15 @@ public class ComponentsReview {
 		model.addAttribute("isLoggedIn", isLoggedIn);
 
 		return "index";
+	}
+
+	@GetMapping("/about")
+	public String aboutPage() {
+		return "about";
+	}
+
+	@GetMapping("/contact")
+	public String contactPage() {
+		return "contact";
 	}
 }

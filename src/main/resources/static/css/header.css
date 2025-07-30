@@ -1,7 +1,7 @@
 .app-header {
   background-color: var(--ey-dark-gray);
   color: white;
-  padding: 1.7rem 0;
+  padding: 0.7rem 0;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   position: fixed;
   top: 0;
@@ -36,12 +36,15 @@
 .light-logo {
   display: block;
 }
+
 .dark-logo {
   display: none;
 }
+
 .dark-theme .light-logo {
   display: none;
 }
+
 .dark-theme .dark-logo {
   display: block;
 }
@@ -65,6 +68,7 @@
   font-weight: var(--font-weight-medium);
   transition: color 0.2s ease-in-out;
 }
+
 .nav-link:hover {
   color: var(--ey-yellow);
 }

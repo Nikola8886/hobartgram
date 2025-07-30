@@ -1,36 +1,49 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <link rel="stylesheet" th:href="@{/css/style.css}" />
-  <link rel="stylesheet" th:href="@{/css/header.css}" />
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EY Social Media</title>
-  <link rel="stylesheet" th:href="@{/css/style.css}" />
-  <link rel="stylesheet" th:href="@{/css/colors.css}" />
-  <link rel="stylesheet" th:href="@{/css/typography.css}" />
-  <script th:src="@{/js/menu-toggle.js}" defer></script>
-  <script th:src="@{/js/theme.js}" defer></script>
-</head>
-<body>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="head">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="stylesheet" th:href="@{/css/header.css}"/>
+    <link rel="stylesheet" th:href="@{/css/footer.css}"/>
+    <script th:src="@{/js/menu.js}" defer></script>
+    <script th:src="@{/js/theme.js}" defer></script>
+  </head>
+</th:block>
 
-<header class="app-header">
-  <div class="container header-container">
-    <div class="logo">
-      <img src="/images/logo.png" alt="Logo" class="logo-img" />
-      <span>Social Media</span>
+<th:block th:fragment="header">
+  <header class="app-header">
+    <div class="container header-container">
+      <div class="logo">
+        <img src="/images/logo.png" alt="Logo" class="logo-img"/>
+        <span>Social Media</span>
+      </div>
+
+      <nav class="nav nav-center" id="navbar">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions top-right">
+        <div th:if="${userProfile == null}">
+          <a th:href="@{/login}" class="button button-outline" id="switchThemeBtnHeader">Login</a>
+          <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+
+        <div th:if="${userProfile != null}">
+          <div class="user-info">
+            <span th:text="${userProfile.username}">Username</span>
+            <img th:src="${userProfile.profileImageUrl != null ? userProfile.profileImageUrl : '/images/default-profile.png'}"
+                 alt="Profile Picture" class="profile-thumb"/>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+              <button type="submit" class="button button-secondary">Logout</button>
+            </form>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <nav class="nav nav-center" id="navbar">
-      <a href="/" class="nav-link">Home</a>
-      <a href="/about" class="nav-link">About</a>
-      <a href="/contact" class="nav-link">Contact</a>
-    </nav>
-
-    <div class="header-actions top-right">
-      <button class="button button-outline" id="switchThemeBtnHeader">Login</button>
-      <button class="menu-toggle" id="menuToggle">☰</button>
-    </div>
-  </div>
-</header>
-
+  </header>
+</th:block>
+</html>

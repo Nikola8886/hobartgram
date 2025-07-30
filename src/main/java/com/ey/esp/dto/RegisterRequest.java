@@ -43,7 +43,7 @@ public class RegisterRequest {
 
 	private String address;
 
-	@Pattern(regexp = "^\\+?[0-9 ]{7,20}$", message = "Invalid phone number")
+	@Pattern(regexp = "^$|^\\+?[0-9 ]{7,20}$", message = "Invalid phone number")
 	private String phoneNumber;
 
 	public String getUsername() {

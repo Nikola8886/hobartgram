@@ -29,7 +29,6 @@
       <div class="header-actions top-right">
         <div th:if="${userProfile == null}">
           <a th:href="@{/login}" class="button button-outline" id="switchThemeBtnHeader">Login</a>
-          <button class="menu-toggle" id="menuToggle">☰</button>
         </div>
 
         <div th:if="${userProfile != null}">

@@ -5,14 +5,13 @@
 </head>
 
 <body>
-  <div th:replace="fragments/header :: header"></div>
+<div th:replace="fragments/header :: header"></div>
 
-  <main>
-    <h1>EY Employees Social Platform</h1>
-    <img th:src="@{/images/logo.png}" alt="EY Logo"/>
-  </main>
+<main>
+  <div th:replace="fragments/posts :: postList"></div>
+</main>
 
-  <div th:replace="fragments/footer :: footer"></div>
+<div th:replace="fragments/footer :: footer"></div>
 
 </body>
 </html>

@@ -43,7 +43,7 @@ public class AuthPageController {
 			return "login";
 		}
 
-		return "redirect:/home";
+		return "redirect:/";
 	}
 
 	@GetMapping("/register")
@@ -65,7 +65,7 @@ public class AuthPageController {
 			return "register";
 		}
 
-		return "redirect:/home";
+		return "redirect:/";
 	}
 
 	@PostMapping("/logout")

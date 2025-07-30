@@ -7,7 +7,7 @@
     <div class="posts-grid" th:if="${posts != null}">
       <div class="post-card" th:each="post : ${posts}">
 
-        <div class="post-top-right" th:if="${isLoggedIn}">
+        <div class="post-top-right" th:if="${userProfile != null}">
           <div class="button-with-sticker horizontal">
             <span class="sticker">Edit</span>
             <a th:href="@{'/posts/edit/' + ${post.id}}" class="edit-btn" title="Edit">
@@ -17,7 +17,8 @@
         </div>
 
         <p class="author">
-          <img th:src="${post.createdBy.profileImageUrl}" alt="Profile" class="profile-pic">
+          <img th:src="${post.createdBy.profileImageUrl != null ? post.createdBy.profileImageUrl : '/images/default-profile.png'}"
+               alt="Profile" class="profile-pic">
           <span th:text="${post.createdBy.username}">Author</span>
           <small class="post-time" th:attr="data-timestamp=${post.createdAt}"></small>
 
@@ -31,7 +32,10 @@
             <div class="button-with-sticker ">
               <span class="sticker">React</span>
               <div class="reaction-container">
-                <button class="reaction-toggle" title="React"><i class="fas fa-heart"></i></button>
+                <button class="reaction-toggle"
+                        title="React"
+                        th:disabled="${userProfile == null}">
+                  <i class="fas fa-heart"></i></button>
                 <div class="reaction-menu">
                   <button class="reaction-option">👍</button>
                   <button class="reaction-option">❤️</button>
@@ -50,7 +54,7 @@
 
           </div>
 
-          <div class="post-actions-right" th:if="${isLoggedIn}">
+          <div class="post-actions-right" th:if="${userProfile != null}">
             <div class="button-with-sticker">
               <span class="sticker">Delete</span>
               <form th:action="@{'/posts/delete/' + ${post.id}}" method="post" style="margin:0;">

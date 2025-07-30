@@ -1,7 +1,7 @@
 /* ========== Post Cards ========== */
 .posts-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
@@ -11,6 +11,9 @@
   border-radius: 10px;
   background-color: #f9f9f9;
   position: relative;
+
+  max-width: 500px;
+  width: 100%;
 }
 
 .post-top-right {
@@ -104,7 +107,7 @@
   border: 1px solid #ccc;
   border-radius: 20px;
   padding: 0.3rem 0.5rem;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
   z-index: 10;
   gap: 0.3rem;
 }

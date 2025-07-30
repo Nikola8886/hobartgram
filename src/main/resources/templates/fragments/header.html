@@ -20,7 +20,7 @@
         <span>Social Media</span>
       </div>
 
-      <nav class="nav nav-center" id="navbar">
+      <nav class="nav" id="navbar">
         <a href="/" class="nav-link">Home</a>
         <a href="/about" class="nav-link">About</a>
         <a href="/contact" class="nav-link">Contact</a>
@@ -28,8 +28,7 @@
 
       <div class="header-actions top-right">
         <div th:if="${userProfile == null}">
-          <a th:href="@{/login}" class="button button-outline" id="switchThemeBtnHeader">Login</a>
-          <button class="menu-toggle" id="menuToggle">☰</button>
+          <a th:href="@{/login}" class="button button-outline nav-link" id="loginbtnHeader">Login</a>
         </div>
 
         <div th:if="${userProfile != null}">

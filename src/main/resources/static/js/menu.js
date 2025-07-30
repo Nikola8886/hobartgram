@@ -1,10 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navbar");
+  const nav = document.getElementById("navbar");
 
-  if (menuToggle && navLinks) {
+  if (menuToggle && nav) {
     menuToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("show");
+      nav.classList.toggle("show");
     });
   }
 });

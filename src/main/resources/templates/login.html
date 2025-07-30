@@ -8,22 +8,23 @@
 <div th:replace="~{fragments/header :: header}"></div>
 
 <main>
-  <div class="container">
-    <h1>Log in</h1>
-    <form th:action="@{login-form}" th:object="${loginRequest}" method="post">
-      <div>
+  <div class="form-container">
+    <h1 style="text-align: center;">Log in</h1>
+    <form th:action="@{login-form}" th:object="${loginRequest}" method="post" class="form-container">
+      <div class="form-group">
         <label for="username">Username:</label>
         <input type="text" id="username" required th:field="*{username}"/>
       </div>
-      <div>
+      <div class="form-group">
         <label for="password">Password:</label>
         <input type="password" id="password" required th:field="*{password}"/>
       </div>
       <br>
 
-      <div th:if="${loginError}" style="color: var(--error);" th:text="${loginError}"></div>
-      <br>
-      <button class="button button-primary" type="submit">Login</button>
+      <div th:if="${loginError}" class="login-error" th:text="${loginError}"></div>
+      <div class="form-button">
+      <button class="button button-outline" type="submit">Login</button>
+      </div>
       <br><br>
 
       <p> Don't have an account? <a th:href="@{register}"> Register </a></p>

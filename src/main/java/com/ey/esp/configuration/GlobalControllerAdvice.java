@@ -2,7 +2,6 @@ package com.ey.esp.configuration;
 
 import com.ey.esp.dto.UserProfileDto;
 import com.ey.esp.service.UserService;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
@@ -16,7 +15,7 @@ public class GlobalControllerAdvice {
 	}
 
 	@ModelAttribute("userProfile")
-	public UserProfileDto addUserProfileDtoToModel(Model model) {
+	public UserProfileDto addUserProfileDtoToModel() {
 		try {
 			return userService.getUserProfileDtoByUsername(userService.getCurrentAuthenticatedUser().getUsername());
 		} catch (RuntimeException e) {

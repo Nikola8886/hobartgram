@@ -77,10 +77,10 @@
   display: flex;
   gap: 1rem;
   align-items: center;
-  position: absolute;
+  position: relative;
   top: 50%;
   right: 1rem;
-  transform: translateY(-50%);
+  transform: none;
 }
 
 .top-right {
@@ -95,6 +95,11 @@
   font-size: 2rem;
   color: white;
   cursor: pointer;
+}
+.auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
 }
 
 /* Mobile layout */

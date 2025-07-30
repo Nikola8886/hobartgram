@@ -25,12 +25,8 @@ public class ComponentsReview {
 
 	@GetMapping("/")
 	public String index(Model model, Principal principal) {
-		List<Post> posts = postService.getAllPostsUnpaged();
-		model.addAttribute("posts", posts);
-
-		boolean isLoggedIn = true;
-		model.addAttribute("isLoggedIn", isLoggedIn);
-
+		model.addAttribute("posts", postService.getAllPostsUnpaged());
+		model.addAttribute("isLoggedIn", true);
 		return "index";
 	}
 

@@ -1,6 +1,4 @@
-<!-- posts.html -->
 <div th:fragment="postList" xmlns:th="http://www.w3.org/1999/xhtml">
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="/css/posts.css">
 
@@ -9,7 +7,6 @@
     <div class="posts-grid" th:if="${posts != null}">
       <div class="post-card" th:each="post : ${posts}">
 
-        <!-- Top-right Edit button with sticker -->
         <div class="post-top-right" th:if="${isLoggedIn}">
           <div class="button-with-sticker horizontal">
             <span class="sticker">Edit</span>
@@ -19,20 +16,18 @@
           </div>
         </div>
 
-        <!-- Author -->
         <p class="author">
           <img th:src="${post.createdBy.profileImageUrl}" alt="Profile" class="profile-pic">
           <span th:text="${post.createdBy.username}">Author</span>
+          <small class="post-time" th:attr="data-timestamp=${post.createdAt}"></small>
+
         </p>
 
-        <!-- Content -->
         <p class="content" th:text="${post.content}">Post content here</p>
 
-        <!-- Bottom Buttons with stickers -->
         <div class="post-bottom">
           <div class="post-actions-left">
 
-            <!-- Like with 5 reactions -->
             <div class="button-with-sticker ">
               <span class="sticker">React</span>
               <div class="reaction-container">
@@ -48,7 +43,6 @@
               </div>
             </div>
 
-            <!-- Comment button -->
             <div class="button-with-sticker">
               <span class="sticker">Comment</span>
               <button class="comment-btn" title="Comment"><i class="fas fa-comment"></i></button>
@@ -56,7 +50,6 @@
 
           </div>
 
-          <!-- Delete Button -->
           <div class="post-actions-right" th:if="${isLoggedIn}">
             <div class="button-with-sticker">
               <span class="sticker">Delete</span>
@@ -77,6 +70,5 @@
     </div>
   </div>
 
-  <!-- Reaction Toggle Script -->
   <script th:src="@{/js/posts.js}" defer></script>
 </div>

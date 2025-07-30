@@ -16,10 +16,7 @@ public class PostRequest {
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;
 	private Integer userId;
-
-	// 🔽 Add these two for displaying post info
 	private String createdByUsername;
-	private String timeAgo;
 
 	public PostRequest() {
 	}
@@ -31,20 +28,9 @@ public class PostRequest {
 		this.updatedAt = post.getUpdatedAt();
 		this.userId = post.getCreatedBy().getId();
 		this.createdByUsername = post.getCreatedBy().getUsername();
-		this.timeAgo = calculateTimeAgo(post.getCreatedAt());
 	}
 
-	private String calculateTimeAgo(LocalDateTime createdAt) {
-		Duration duration = Duration.between(createdAt, LocalDateTime.now());
-		long seconds = duration.getSeconds();
 
-		if (seconds < 60) return "Just now";
-		if (seconds < 3600) return seconds / 60 + "m";
-		if (seconds < 86400) return seconds / 3600 + "h";
-		if (seconds < 2592000) return seconds / 86400 + "d";
-		if (seconds < 31536000) return seconds / 2592000 + "mo";
-		return seconds / 31536000 + "y";
-	}
 
 	public Integer getId() {
 		return id;
@@ -68,9 +54,5 @@ public class PostRequest {
 
 	public String getCreatedByUsername() {
 		return createdByUsername;
-	}
-
-	public String getTimeAgo() {
-		return timeAgo;
 	}
 }

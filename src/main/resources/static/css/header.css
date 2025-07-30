@@ -33,12 +33,15 @@
 .light-logo {
   display: block;
 }
+
 .dark-logo {
   display: none;
 }
+
 .dark-theme .light-logo {
   display: none;
 }
+
 .dark-theme .dark-logo {
   display: block;
 }
@@ -62,6 +65,7 @@
   font-weight: var(--font-weight-medium);
   transition: color 0.2s ease-in-out;
 }
+
 .nav-link:hover {
   color: var(--ey-yellow);
 }

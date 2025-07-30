@@ -115,7 +115,7 @@ public class User {
 	}
 
 	public void setBio(String bio) {
-		this.bio = bio;
+		this.bio = (bio != null && bio.trim().isEmpty()) ? null : bio;
 	}
 
 	public String getEmail() {
@@ -147,7 +147,7 @@ public class User {
 	}
 
 	public void setAddress(String address) {
-		this.address = address;
+		this.address = (address != null && address.trim().isEmpty()) ? null : address;
 	}
 
 	public String getPhoneNumber() {
@@ -155,7 +155,7 @@ public class User {
 	}
 
 	public void setPhoneNumber(String phoneNumber) {
-		this.phoneNumber = phoneNumber;
+		this.phoneNumber = (phoneNumber != null && phoneNumber.trim().isEmpty()) ? null : phoneNumber;
 	}
 
 	public List<Post> getPosts() {

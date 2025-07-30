@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}">
+  <title> Login </title>
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+  <div class="container">
+    <h1>Log in</h1>
+    <form th:action="@{login-form}" th:object="${loginRequest}" method="post">
+      <div>
+        <label for="username">Username:</label>
+        <input type="text" id="username" required th:field="*{username}"/>
+      </div>
+      <div>
+        <label for="password">Password:</label>
+        <input type="password" id="password" required th:field="*{password}"/>
+      </div>
+      <br>
+
+      <div th:if="${loginError}" style="color: var(--error);" th:text="${loginError}"></div>
+      <br>
+      <button class="button button-primary" type="submit">Login</button>
+      <br><br>
+
+      <p> Don't have an account? <a th:href="@{register}"> Register </a></p>
+    </form>
+  </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

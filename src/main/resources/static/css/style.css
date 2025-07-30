@@ -18,9 +18,8 @@ body {
   background-color: var(--bg-color);
   color: var(--ey-black);
   line-height: 1.5;
-  display: flex;
-  flex-direction: column;
   min-height: 100vh;
+  padding-top: 60px;
 }
 
 main {
@@ -30,22 +29,49 @@ main {
   margin: 2rem auto 0;
 }
 
-/* Buttons */
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 1rem;
+}
+
+/* ========== Typography & Links ========== */
+a {
+  color: white;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ffd900;
+  border-bottom: 2px solid #ffd900;
+}
+
+main a {
+  color: black;
+}
+
+/* ========== Buttons ========== */
 .button {
   display: inline-block;
-  padding: 1rem 2rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 7px;
   font-weight: var(--font-weight-medium);
   text-align: center;
   text-decoration: none;
   border: none;
-  border-radius: 6px;
   transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
   cursor: pointer;
 }
 
 .button-primary {
-  background-color: var(--button-primary-bg);
-  color: var(--text-color);
+  background-color: #FFD900;
+  color: black;
+  border: none;
+  font-weight: bold;
+  padding: 0.2rem 0.25rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
 }
 
 .button-primary:hover {
@@ -63,7 +89,6 @@ main {
   background-color: white;
   color: black;
   border-color: black;
-  cursor: pointer;
 }
 
 .button-outline {
@@ -75,20 +100,6 @@ main {
 .button-outline:hover {
   background-color: var(--button-outline-border);
   color: var(--bg-color);
-}
-
-a {
-  color: white;
-  text-decoration: none;
-}
-
-a:hover {
-  color: #ffd900;
-  border-bottom: 2px solid #ffd900;
-}
-
-main a {
-  color: black;
 }
 
 img {

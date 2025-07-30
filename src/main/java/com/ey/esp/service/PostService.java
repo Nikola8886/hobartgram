@@ -4,6 +4,7 @@ import com.ey.esp.dto.PostRequest;
 import com.ey.esp.entity.Post;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import java.util.List;
 
 public interface PostService {
 
@@ -16,4 +17,7 @@ public interface PostService {
 	Post updatePost(Integer id, PostRequest postRequest);
 
 	String deletePost(Integer id);
+
+	List<Post> getAllPostsUnpaged();
+
 }

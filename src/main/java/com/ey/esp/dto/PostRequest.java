@@ -30,8 +30,6 @@ public class PostRequest {
 		this.createdByUsername = post.getCreatedBy().getUsername();
 	}
 
-
-
 	public Integer getId() {
 		return id;
 	}

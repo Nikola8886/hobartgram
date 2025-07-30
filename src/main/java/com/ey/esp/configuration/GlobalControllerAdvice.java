@@ -18,8 +18,7 @@ public class GlobalControllerAdvice {
 	@ModelAttribute("userProfile")
 	public UserProfileDto addUserProfileDtoToModel(Model model) {
 		try {
-			UserProfileDto userProfile = userService.getUserProfileDtoByUsername(userService.getCurrentAuthenticatedUser().getUsername());
-			return userProfile;
+			return userService.getUserProfileDtoByUsername(userService.getCurrentAuthenticatedUser().getUsername());
 		} catch (RuntimeException e) {
 			return null;
 		}

@@ -65,11 +65,10 @@ public class UserServiceImpl implements UserService {
 			if (oldSession != null) {
 				oldSession.invalidate();
 			}
-			HttpSession newSession = request.getSession(true);
 
 			SecurityContextHolder.getContext().setAuthentication(authentication);
 
-			newSession.setAttribute(
+			request.getSession(true).setAttribute(
 				HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
 				SecurityContextHolder.getContext()
 			);

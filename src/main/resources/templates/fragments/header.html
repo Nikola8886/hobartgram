@@ -7,7 +7,6 @@
     <link rel="stylesheet" th:href="@{/css/style.css}"/>
     <link rel="stylesheet" th:href="@{/css/header.css}"/>
     <link rel="stylesheet" th:href="@{/css/footer.css}"/>
-    <script th:src="@{/js/menu.js}" defer></script>
     <script th:src="@{/js/theme.js}" defer></script>
   </head>
 </th:block>
@@ -28,7 +27,7 @@
 
       <div class="header-actions top-right">
         <div th:if="${userProfile == null}">
-          <a th:href="@{/login}" class="button button-outline" id="switchThemeBtnHeader">Login</a>
+          <a th:href="@{/login}" class="button button-outline nav-link" id="loginBtnHeader">Login</a>
         </div>
 
         <div th:if="${userProfile != null}">

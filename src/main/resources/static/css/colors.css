@@ -1,27 +1,48 @@
 :root {
-  --ey-yellow: #FFD900;
-  --ey-black: #1C1C1C;
-  --ey-white: #FFFFFF;
-  --ey-light-gray: #F5F5F5;
-  --ey-dark-gray: #4A4A4A;
-  --ey-blue: #0072CE;
-  --ey-link-hover: #005999;
-  --ey-border: #E0E0E0;
+  /* HWS brand core */
+  --hws-green: #046A38;       /* PMS 349C */
+  --hws-dark-green: #234731;  /* PMS 350C */
+  --hobart-purple: #510C76;   /* PMS 2607C */
+  --hobart-orange: #FF6A13;   /* PMS 165C */
+  --hws-gold: #FFB81C;        /* PMS 1235C */
 
-  --success: #28a745;
-  --error: #dc3545;
-  --warning: #ffc107;
-  --bg-color: var(--ey-white);
-  --text-color: var(--ey-black);
-  --button-primary-bg: var(--ey-yellow);
-  --button-secondary-bg: var(--ey-blue);
-  --button-outline-border: var(--ey-blue);
+  /* Neutrals */
+  --black: #1C1C1C;
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+  --dark-gray: #4A4A4A;
+  --border: #E0E0E0;
+
+  /* App-level semantic tokens */
+  --bg-color: var(--white);
+  --text-color: var(--black);
+  --surface: var(--light-gray);
+  --link: var(--hws-green);
+  --link-hover: #155F34; /* accessible hover on green */
+
+  --header-bg: var(--hws-dark-green);
+  --footer-bg: var(--hws-dark-green);
+
+  --button-primary-bg: var(--hws-green);
+  --button-primary-text: #FFFFFF;
+  --button-secondary-bg: var(--hobart-orange);
+  --button-secondary-text: #FFFFFF;
+  --button-outline-border: var(--hws-green);
 }
 
 .dark-theme {
-  --bg-color: var(--ey-black);
-  --text-color: var(--ey-white);
-  --button-primary-bg: var(--ey-blue);
-  --button-secondary-bg: var(--ey-yellow);
-  --button-outline-border: var(--ey-yellow);
+  --bg-color: #0F1220;                /* deep slate for dark mode base */
+  --text-color: #FFFFFF;
+  --surface: #1B1F2B;
+  --link: var(--hws-gold);
+  --link-hover: #E0A812;
+
+  --header-bg: var(--hobart-purple);
+  --footer-bg: var(--hobart-purple);
+
+  --button-primary-bg: var(--hobart-orange);
+  --button-primary-text: #1B1B1B;
+  --button-secondary-bg: var(--hws-green);
+  --button-secondary-text: #FFFFFF;
+  --button-outline-border: var(--hws-gold);
 }

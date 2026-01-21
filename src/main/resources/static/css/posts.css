@@ -1,152 +1,236 @@
-/* ========== Post Cards ========== */
+@import url('comments.css');
+
+/* === POSTS LAYOUT ======================================================= */
+
+/* Container that holds all posts on the feed */
 .posts-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+  display: flex;
+  flex-direction: column;      /* one post under another */
+  gap: 1.5rem;                 /* space between cards */
 }
+
+/* For single post pages that reuse the same fragment */
+.single-post-grid {
+  display: block;
+}
+
+/* === POST CARD ========================================================= */
 
 .post-card {
-  border: 1px solid #ccc;
-  padding: 1rem;
-  border-radius: 10px;
-  background-color: #f9f9f9;
-  position: relative;
-
-  max-width: 500px;
+  position: relative;          /* so the avatar can be absolutely positioned */
   width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem 1rem 0.75rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  overflow: hidden;
 }
 
-.post-top-right {
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+/* === Avatar ============================================================ */
+
+.post-avatar {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 0.9rem;
+  left: 0.9rem;
+  width: 40px;                 /* smaller icon */
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-strong, rgba(255,255,255,0.25));
+  background: var(--muted-surface, #2a2f3b);
+}
+
+/* === Header: username + time ========================================== */
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 3.5rem;        /* space for avatar */
+  margin-bottom: 0.5rem;
+}
+
+.post-author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.post-username {
+  font-weight: 600;
+  color: var(--text-primary, #fff);
+  text-decoration: none;
+}
+
+.post-username:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
 }
 
 .post-time {
-  color: gray;
+  font-size: 0.75rem;
+  color: var(--text-muted, #9ca3af);
+}
+
+/* Empty placeholder for a potential menu (3 dots) */
+.post-menu {
+  width: 20px;
+  height: 20px;
+}
+
+/* === Body ============================================================== */
+
+.post-body {
+  padding-left: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.post-text {
+  margin: 0.25rem 0 0.75rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Optional image attached to a post */
+.post-media {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+.post-media img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+/* === Footer: reactions, comments, actions ============================== */
+
+.post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
   font-size: 0.85rem;
 }
 
-.author {
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid #ccc;
-  margin-bottom: 1rem;
+/* Left side: reactions + comments link */
+.actions-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Right side: edit/delete for author */
+.actions-right {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.content {
-  margin: 1rem 0;
-}
+/* === Reactions ========================================================= */
 
-.post-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-top: 1rem;
-}
-
-.post-actions-left,
-.post-actions-right {
-  display: flex;
-  gap: 1rem;
-}
-
-/* ========== Reactions & Buttons ========== */
-.button-with-sticker {
-  display: flex;
-  flex-direction: column;
+.reactions {
+  display: inline-flex;
   align-items: center;
-  position: relative;
+  gap: 0.35rem;
 }
 
-.button-with-sticker.horizontal {
-  flex-direction: row;
-  gap: 0.5rem;
+.reaction-button {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted, #9ca3af);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
 }
 
-.sticker {
-  font-size: 0.65rem;
-  color: #888;
-  margin-bottom: 0.2rem;
+.reaction-button span {
+  margin-left: 0.25rem;
+  font-size: 0.8rem;
 }
+
+.reaction-button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+/* Comments link */
+.comments-link {
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.comments-link:hover {
+  text-decoration: underline;
+}
+
+/* === Edit / Delete buttons ============================================ */
 
 .edit-btn,
-.delete-btn,
-.comment-btn,
-.reaction-toggle {
-  background: none;
-  border: none;
+.delete-btn {
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--button-outline-border, var(--hws-gold));
+  font-size: 0.8rem;
   cursor: pointer;
-  font-size: 1.2rem;
-  color: #555;
-  transition: color 0.2s;
+  background: transparent;
+  color: var(--text-primary, #fff);
+  text-decoration: none;
 }
 
-.edit-btn:hover,
-.delete-btn:hover,
-.comment-btn:hover,
-.reaction-toggle:hover {
-  color: #FFD700;
+.edit-btn:hover {
+  background: rgba(255, 184, 28, 0.16);
 }
 
-/* ========== Reaction Menu ========== */
-.reaction-container {
-  position: relative;
-  display: inline-block;
+.delete-btn {
+  border-color: #dc2626;
+  color: #fecaca;
 }
 
-.reaction-menu {
-  display: none;
-  position: absolute;
-  top: -2.5rem;
-  left: 0;
-  background: white;
-  border: 1px solid #ccc;
-  border-radius: 20px;
-  padding: 0.3rem 0.5rem;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-  z-index: 10;
-  gap: 0.3rem;
+.delete-btn:hover {
+  background: rgba(220, 38, 38, 0.16);
 }
 
-.reaction-option {
-  font-size: 1.2rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.2s;
-}
+/* === Small tweaks for very narrow screens ============================= */
 
-.reaction-option:hover {
-  transform: scale(1.2);
-}
+@media (max-width: 480px) {
 
-/* ========== Profile Thumbs ========== */
-img {
-  width: 100px;
-  height: auto;
-}
+  .post-card {
+    padding: 0.9rem 0.8rem 0.7rem;
+  }
 
-.profile-pic,
-.profile-thumb {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  object-fit: cover;
-}
+  .post-avatar {
+    top: 0.75rem;
+    left: 0.75rem;
+    width: 32px;
+    height: 32px;
+  }
 
-.profile-thumb {
-  margin-right: 8px;
-  vertical-align: middle;
-  horiz-align: center;
-}
+  .post-header {
+    padding-left: 3rem;
+  }
 
-.user-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  .post-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
-

@@ -1,17 +1,14 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="fragments/header :: head">
-  <title> Home page </title>
-</head>
-
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
 <body>
-<div th:replace="fragments/header :: header"></div>
+<header th:replace="~{fragments/header :: header}"></header>
 
-<main>
-  <div th:replace="fragments/posts :: postList"></div>
+<main class="container">
+  <!-- posts feed -->
+  <div th:replace="~{fragments/posts :: postList(${postsPage}, ${userProfile})}"></div>
 </main>
 
-<div th:replace="fragments/footer :: footer"></div>
-
+<footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

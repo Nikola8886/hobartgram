@@ -1,1 +1,1 @@
-# Java Internship 2025 - EY Employees Social Platform
+# Hobartgram – Social Feed for HWS Students

@@ -1,78 +1,44 @@
-<div th:fragment="postList" xmlns:th="http://www.w3.org/1999/xhtml">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="/css/posts.css">
-
+<div th:fragment="postList(postsPage, userProfile)" xmlns:th="http://www.w3.org/1999/xhtml">
   <div class="container">
 
-    <div class="posts-grid" th:if="${posts != null}">
-      <div class="post-card" th:each="post : ${posts}">
-
-        <div class="post-top-right" th:if="${userProfile != null}">
-          <div class="button-with-sticker horizontal">
-            <span class="sticker">Edit</span>
-            <a th:href="@{'/posts/edit/' + ${post.id}}" class="edit-btn" title="Edit">
-              <i class="fas fa-pen"></i>
-            </a>
-          </div>
-        </div>
-
-        <p class="author">
-          <img th:src="${post.createdBy.profileImageUrl != null ? post.createdBy.profileImageUrl : '/images/default-profile.png'}"
-               alt="Profile" class="profile-pic">
-          <span th:text="${post.createdBy.username}">Author</span>
-          <small class="post-time" th:attr="data-timestamp=${post.createdAt}"></small>
-
-        </p>
-
-        <p class="content" th:text="${post.content}">Post content here</p>
-
-        <div class="post-bottom">
-          <div class="post-actions-left">
-
-            <div class="button-with-sticker ">
-              <span class="sticker">React</span>
-              <div class="reaction-container">
-                <button class="reaction-toggle"
-                        title="React"
-                        th:disabled="${userProfile == null}">
-                  <i class="fas fa-heart"></i></button>
-                <div class="reaction-menu">
-                  <button class="reaction-option">👍</button>
-                  <button class="reaction-option">❤️</button>
-                  <button class="reaction-option">😂</button>
-                  <button class="reaction-option">😮</button>
-                  <button class="reaction-option">😢</button>
-                  <button class="reaction-option">😠</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="button-with-sticker">
-              <span class="sticker">Comment</span>
-              <button class="comment-btn" title="Comment"><i class="fas fa-comment"></i></button>
-            </div>
-
-          </div>
-
-          <div class="post-actions-right" th:if="${userProfile != null}">
-            <div class="button-with-sticker">
-              <span class="sticker">Delete</span>
-              <form th:action="@{'/posts/delete/' + ${post.id}}" method="post" style="margin:0;">
-                <button type="submit" class="delete-btn" title="Delete">
-                  <i class="fas fa-trash"></i>
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-
+    <!-- Posts grid -->
+    <div class="posts-grid"
+         th:if="${postsPage != null and !#lists.isEmpty(postsPage.content)}">
+      <div th:each="post : ${postsPage.content}">
+        <div th:replace="~{fragments/post :: postCard(${post}, ${userProfile})}"></div>
       </div>
     </div>
 
-    <div th:if="${posts == null or #lists.isEmpty(posts)}">
+    <!-- Empty state -->
+    <div th:if="${postsPage == null or #lists.isEmpty(postsPage.content)}">
       <p>No posts to show.</p>
     </div>
-  </div>
 
-  <script th:src="@{/js/posts.js}" defer></script>
+    <!-- Pagination -->
+    <div class="pagination"
+         th:if="${postsPage != null and postsPage.totalPages > 1}">
+
+      <a th:if="${postsPage.hasPrevious()}"
+         th:href="@{/(page=${postsPage.number - 1}, size=${postsPage.size})}">
+        Prev
+      </a>
+
+      <span th:each="pageNum : ${#numbers.sequence(0, postsPage.totalPages - 1)}">
+        <a th:if="${pageNum != postsPage.number}"
+           th:href="@{/(page=${pageNum}, size=${postsPage.size})}"
+           th:text="${pageNum + 1}"></a>
+
+        <span th:if="${pageNum == postsPage.number}"
+              th:text="${pageNum + 1}"
+              class="current-page"></span>
+      </span>
+
+      <a th:if="${postsPage.hasNext()}"
+         th:href="@{/(page=${postsPage.number + 1}, size=${postsPage.size})}">
+        Next
+      </a>
+
+    </div>
+
+  </div>
 </div>

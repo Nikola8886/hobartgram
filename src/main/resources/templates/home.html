@@ -1,46 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="fragments/header :: head">
-  <title> EY Social Media </title>
+  <title>Hobartgram</title>
 </head>
-
 <body>
 <div th:replace="fragments/header :: header"></div>
 
 <main>
   <div class="container">
-    <h1 class="text-center-mobile text-left fs-desktop-lg">Welcome to EY Social Media</h1>
-    <p class="fs-md my-2 mx-0">
-      This is checkpoint if everything looks like we imagined.
-    </p>
+    <h1 class="text-center-mobile text-left fs-desktop-lg">Welcome to Hobartgram</h1>
+    <p class="fs-md my-2 mx-0">Your HWS-inspired feed for posts, reactions, and campus vibes.</p>
 
-    <div class="row my-3">
-      <div class="col-12 col-md-6 p-2">
-        <div class="button button-primary d-flex justify-center p-3 fs-md">
-          Primary Button
-        </div>
+    <div class="grid grid-3-lg grid-2-md grid-1-sm my-3">
+      <div class="card">
+        <h2 class="fs-md">Share</h2>
+        <p>Post updates, photos, and projects with classmates and friends.</p>
       </div>
-      <div class="col-12 col-md-6 p-2">
-        <div class="button button-secondary d-flex justify-center p-3 fs-md">
-          Secondary Button
-        </div>
+      <div class="card">
+        <h2 class="fs-md">React</h2>
+        <p>Use reactions (love, haha, wow, sad, angry) to respond instantly.</p>
+      </div>
+      <div class="card">
+        <h2 class="fs-md">Connect</h2>
+        <p>Discover what’s happening around campus and beyond.</p>
       </div>
     </div>
-
-    <div class="d-flex flex-column-mobile flex-row-desktop my-3">
-      <div class="p-3 m-1" style="background-color: var(--ey-light-gray); flex:1;">
-        <h2 class="fs-md text-center-mobile text-left">Column 1</h2>
-        <p>This stacks on mobile and sits side-by-side on desktop.</p>
-      </div>
-      <div class="p-3 m-1" style="background-color: var(--ey-dark-gray); color: var(--ey-white); flex:1;">
-        <h2 class="fs-md text-center-mobile text-left">Column 2</h2>
-        <p>Uses responsive flex direction and spacing.</p>
-      </div>
-    </div>
-
-    <p class="text-center-mobile text-right fs-sm my-1">
-      We can resize the screen and buttons will scale with it.
-    </p>
   </div>
 </main>
 

@@ -1,0 +1,89 @@
+<div th:fragment="postCard(post, userProfile)" xmlns:th="http://www.thymeleaf.org">
+  <article class="post-card" th:attr="data-post-id=${post.id}">
+    <!-- avatar pinned in the corner -->
+    <img class="post-avatar"
+         th:src="${post.createdBy.profileImageUrl != null ? post.createdBy.profileImageUrl : '/images/default-profile.png'}"
+         alt="Profile">
+
+    <!-- header: username + time -->
+    <header class="post-header">
+      <div class="post-author">
+        <a class="post-username"
+           th:text="${post.createdBy.username}"
+           th:href="@{/users/{username}/posts(username=${post.createdBy.username})}">
+          username
+        </a>
+        <time class="post-time"
+              th:attr="data-timestamp=${post.createdAt}">
+          now
+        </time>
+      </div>
+
+      <!-- optional menu spot -->
+      <div class="post-menu"></div>
+    </header>
+
+    <!-- body: text + optional image -->
+    <section class="post-body">
+      <!-- text content -->
+      <div class="post-text post-content"
+           th:text="${post.content}">
+        Post content goes here…
+      </div>
+
+      <!-- optional image -->
+      <div class="post-media"
+           th:if="${post.imageUrl != null and !#strings.isEmpty(post.imageUrl)}">
+        <img th:src="${post.imageUrl}"
+             alt="Post image"
+             loading="lazy" />
+      </div>
+    </section>
+
+    <!-- footer: reactions + comments + edit/delete -->
+    <footer class="post-footer post-actions">
+      <div class="actions-left">
+        <!-- REACTIONS -->
+        <div class="reaction-container">
+          <!-- Static default emoji; JS will change this on click -->
+          <button class="reaction-toggle" title="React">☺</button>
+
+          <div class="reactions-popover">
+            <button class="reaction-option" data-reaction="LOVE"  data-emoji="❤️">❤️</button>
+            <button class="reaction-option" data-reaction="HAHA"  data-emoji="😂">😂</button>
+            <button class="reaction-option" data-reaction="WOW"   data-emoji="😮">😮</button>
+            <button class="reaction-option" data-reaction="SAD"   data-emoji="😢">😢</button>
+            <button class="reaction-option" data-reaction="ANGRY" data-emoji="😠">😠</button>
+          </div>
+        </div>
+
+        <a class="comments-link"
+           th:href="@{'/posts/' + ${post.id}}">
+          Comments
+        </a>
+      </div>
+
+      <div class="actions-right"
+           th:if="${userProfile != null && userProfile.username == post.createdBy.username}">
+        <a th:href="@{'/posts/edit/' + ${post.id}}"
+           class="edit-btn"
+           title="Edit">
+          Edit
+        </a>
+
+        <form th:action="@{'/posts/delete/' + ${post.id}}"
+              method="post"
+              style="display:inline;">
+          <input type="hidden"
+                 th:name="${_csrf.parameterName}"
+                 th:value="${_csrf.token}" />
+          <button type="submit"
+                  class="delete-btn"
+                  title="Delete">
+            Delete
+          </button>
+        </form>
+      </div>
+    </footer>
+  </article>
+</div>

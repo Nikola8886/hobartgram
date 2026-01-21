@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container">
+  <section class="create-post-section">
+    <h1>Edit comment</h1>
+
+    <form th:action="@{/comments/edit/{id}(id=${commentId})}"
+          th:object="${commentRequest}"
+          method="post"
+          class="create-post-form">
+
+      <!-- CSRF token -->
+      <input type="hidden"
+             th:name="${_csrf.parameterName}"
+             th:value="${_csrf.token}"/>
+
+      <!-- Keep track of which post this comment belongs to -->
+      <input type="hidden" th:field="*{postId}" />
+
+      <div class="form-group">
+        <label for="content">Comment</label>
+        <textarea id="content"
+                  th:field="*{content}"
+                  rows="3"
+                  required
+                  placeholder="Update your comment..."></textarea>
+
+        <div class="error"
+             th:if="${#fields.hasErrors('content')}"
+             th:errors="*{content}"></div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="button button-primary">Save changes</button>
+        <a th:href="@{/posts/{id}(id=${postId})}" class="button button-outline">Cancel</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

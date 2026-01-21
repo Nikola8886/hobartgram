@@ -2,43 +2,65 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <th:block th:fragment="head">
   <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/style.css}"/>
-    <link rel="stylesheet" th:href="@{/css/header.css}"/>
-    <link rel="stylesheet" th:href="@{/css/footer.css}"/>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/posts.css}">
+    <link rel="stylesheet" th:href="@{/css/header.css}" />
+    <link rel="stylesheet" th:href="@{/css/footer.css}" />
     <script th:src="@{/js/theme.js}" defer></script>
+    <script src="/js/reactions.js" defer></script>
+    <title>Hobartgram</title>
   </head>
 </th:block>
 
 <th:block th:fragment="header">
   <header class="app-header">
     <div class="container header-container">
-      <div class="logo">
-        <img src="/images/logo.png" alt="Logo" class="logo-img"/>
-        <span>Social Media</span>
-      </div>
+      <a class="brand" th:href="@{/}">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Hobartgram</span>
+      </a>
 
-      <nav class="nav nav-center" id="navbar">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/about" class="nav-link">About</a>
-        <a href="/contact" class="nav-link">Contact</a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <nav id="navbar" class="nav">
+        <a th:href="@{/}" class="nav-link">Home</a>
+        <a th:href="@{/about}" class="nav-link">About</a>
+        <a th:href="@{/contact}" class="nav-link">Contact</a>
       </nav>
 
-      <div class="header-actions top-right">
+      <div class="actions top-right">
+        <!-- Not logged in -->
         <div th:if="${userProfile == null}">
-          <a th:href="@{/login}" class="button button-outline nav-link" id="loginBtnHeader">Login</a>
+          <a th:href="@{/login}" class="button button-secondary">Login</a>
+          <a th:href="@{/register}" class="button button-primary">Sign up</a>
+          <a th:href="@{/posts/new}" class="button button-primary">Add post</a>
         </div>
 
-        <div th:if="${userProfile != null}">
-          <div class="user-info">
-            <span th:text="${userProfile.username}">Username</span>
-            <img th:src="${userProfile.profileImageUrl != null ? userProfile.profileImageUrl : '/images/default-profile.png'}"
-                 alt="Profile Picture" class="profile-thumb"/>
-            <form th:action="@{/logout}" method="post" style="display:inline;">
-              <button type="submit" class="button button-secondary">Logout</button>
-            </form>
-          </div>
+        <!-- Logged in -->
+        <div th:if="${userProfile != null}" class="user-info">
+          <!-- New Post button -->
+          <a th:href="@{/posts/new}" class="button button-primary" style="margin-right: 0.75rem;">
+            Add post
+          </a>
+
+          <!-- CLICKABLE profile (username + image) -->
+          <a th:href="@{/profile}" class="user-pill">
+            <span th:text="${userProfile.username}">username</span>
+            <img
+              th:src="${userProfile.profileImageUrl != null ? userProfile.profileImageUrl : '/images/default-profile.png'}"
+              alt="Profile Picture"
+              class="profile-thumb"
+            />
+          </a>
+
+          <!-- Logout -->
+          <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="button button-outline">Logout</button>
+          </form>
         </div>
       </div>
     </div>

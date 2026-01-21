@@ -1,256 +1,218 @@
 @import url('colors.css');
 @import url('typography.css');
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html, body {
-  height: 100%;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
+/* Reset / base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
 
 body {
-  background-color: var(--bg-color);
-  color: var(--ey-black);
-  line-height: 1.5;
-  min-height: 100vh;
-  padding-top: 60px;
+  margin: 0;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color .2s ease, color .2s ease;
+  font-family: var(--font-family-base, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif);
+}
+
+/* Layout */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
 }
 
 main {
-  flex: 1;
-  max-width: 900px;
-  padding: 0 15px;
-  margin: 2rem auto 0;
+  padding: 1.25rem 0;
 }
 
-.container {
-  max-width: 800px;
-  margin: auto;
+/* Utilities */
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+
+.my-1 { margin-top: .25rem; margin-bottom: .25rem; }
+.my-2 { margin-top: .5rem; margin-bottom: .5rem; }
+.my-3 { margin-top: 1rem; margin-bottom: 1rem; }
+
+.mx-0 { margin-left: 0; margin-right: 0; }
+
+.fs-sm { font-size: var(--font-size-sm, .875rem); }
+.fs-md { font-size: var(--font-size-md, 1rem); }
+.fs-lg { font-size: var(--font-size-lg, 1.25rem); }
+.fs-desktop-lg { font-size: clamp(1.5rem, 2vw + 1rem, 2rem); }
+
+.text-center-mobile { text-align: center; }
+@media (min-width: 769px) {
+  .text-center-mobile { text-align: inherit; }
+}
+
+/* Simple cards & grid */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 1rem;
 }
 
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid-3-lg { grid-template-columns: repeat(3, 1fr); }
+.grid-2-md { grid-template-columns: repeat(2, 1fr); }
+.grid-1-sm { grid-template-columns: 1fr; }
+
+@media (max-width: 992px) {
+  .grid-3-lg { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .grid-2-md,
+  .grid-3-lg {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Links */
 a {
-  color: white;
-  text-decoration: none;
+  color: var(--link);
 }
-
 a:hover {
-  color: #ffd900;
-  border-bottom: 2px solid #ffd900;
+  color: var(--link-hover);
 }
 
-main a {
-  color: black;
-}
-
-/* ========== Buttons ========== */
+/* Buttons */
 .button {
-  display: inline-block;
-  padding: 0.5rem 1.25rem;
-  border-radius: 7px;
-  font-weight: var(--font-weight-medium);
-  text-align: center;
-  text-decoration: none;
-  border: none;
-  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .45rem .75rem;
+  font-weight: 600;
+  border-radius: 10px;
   cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color .2s ease,
+    color .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
 }
 
 .button-primary {
-  background-color: #FFD900;
-  color: black;
-  border: none;
-  font-weight: bold;
-  padding: 0.2rem 0.25rem;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
 }
-
 .button-primary:hover {
-  background-color: #e6c200;
+  filter: brightness(0.95);
 }
 
 .button-secondary {
-  background-color: black;
-  color: white;
-  border: 2px solid white;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
 }
-
 .button-secondary:hover {
-  background-color: white;
-  color: black;
-  border-color: black;
+  filter: brightness(1.05);
 }
 
 .button-outline {
-  background-color: transparent;
-  color: var(--ey-black);
-  border: 1px solid var(--button-outline-border);
+  background: transparent;
+  color: var(--text-color);
+  border-color: var(--button-outline-border);
+}
+
+.dark-theme .button-outline {
+  color: #fff;
 }
 
 .button-outline:hover {
-  background-color: var(--button-outline-border);
-  color: var(--bg-color);
+  background: color-mix(in srgb, var(--button-outline-border) 12%, transparent);
 }
 
-img {
-  width: 100px;
-  height: auto;
-}
-
-.profile-thumb {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-right: 8px;
-  vertical-align: middle;
-  horiz-align: center;
-}
-
-.user-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
+/* Forms (login/register/profile/create-post) */
 .form-container {
-  max-width: 100%;
-  width: 90%;
-  margin: 0 auto;
-  padding: 1rem;
+  width: min(640px, 100%);
+  margin: 1rem auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
-  box-sizing: border-box;
+  padding: 1rem;
 }
 
-.form-row {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .6rem .75rem;
+  background: #fff;
+  color: var(--text-color);
 }
 
-.form-group {
-  flex: 1 1 45%;
-  min-width: 150px;
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1rem;
-}
-
-.form-button {
-  display: flex;
-  justify-content: center;
-  margin-top: 1rem;
-}
-
-.form-button button {
-  font-size: 1.1rem;
+.dark-theme input,
+.dark-theme select,
+.dark-theme textarea {
+  background: #0f1420;
+  border-color: #2a3346;
+  color: #fff;
 }
 
 label {
-  margin-bottom: 0.5rem;
-  font-weight: 500;
+  display: block;
+  margin: .5rem 0 .25rem;
+  font-weight: 600;
 }
 
-input {
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  transition: border 0.2s ease;
+/* Post grid hook (keeps your existing posts.css styles working) */
+.posts-grid {
+  margin-top: 1rem;
 }
 
-input:focus {
-  outline: none;
-  border-color: #007bff;
-  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+/* Small helpers */
+.hidden {
+  display: none !important;
+}
+.profile-section {
+  max-width: 520px;
+  margin: 1.5rem auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
 }
 
-.login-error {
-  color: var(--error);
-  text-align: center;
+.profile-avatar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
 }
 
-#switchThemeBtn,
-#loginBtnHeader {
-  background-color: #FFD900;
-  color: black;
-  border: none;
-  font-weight: bold;
-  padding: 0.5rem 1.25rem;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+.profile-avatar-large {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--border);
 }
 
-#switchThemeBtn:hover,
-#loginBtnHeader:hover {
-  background-color: #e6c200;
-  color: black;
+.profile-form .form-group {
+  margin-bottom: 1rem;
 }
 
-.dark-theme #switchThemeBtn,
-.dark-theme #loginBtnHeader {
-  background-color: #FFD900;
-  color: black;
+.flash {
+  padding: .5rem .75rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
 }
 
-/* Responsive Utility Classes */
-@media (max-width: 576px) {
-  .hide-mobile {
-    display: none !important;
-  }
-
-  .text-center-mobile {
-    text-align: center !important;
-  }
-
-  .p-mobile {
-    padding: 1rem !important;
-  }
-
-  .container {
-    width: 100%;
-    padding: 0 1rem;
-  }
+.flash-success {
+  background: rgba(46, 204, 113, 0.12);
+  border: 1px solid rgba(46, 204, 113, 0.4);
 }
 
-@media (min-width: 577px) and (max-width: 768px) {
-  .text-center-tablet {
-    text-align: center !important;
-  }
-
-  .p-tablet {
-    padding: 2rem !important;
-  }
-
-  .container {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-}
-
-@media (min-width: 769px) {
-  .hide-desktop {
-    display: none !important;
-  }
-
-  .p-desktop {
-    padding: 3rem !important;
-  }
-
-  .container {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 0 2rem;
-  }
+.flash-error {
+  background: rgba(231, 76, 60, 0.12);
+  border: 1px solid rgba(231, 76, 60, 0.4);
 }

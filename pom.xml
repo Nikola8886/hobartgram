@@ -10,12 +10,12 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 
-	<groupId>com.ey</groupId>
-	<artifactId>esp</artifactId>
+	<groupId>com.hobartgram</groupId>          <!-- or com.nikola.hobartgram, etc. -->
+	<artifactId>hobartgram</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>EY Employees Social Platform</name>
-	<description>Java Internship 2025 - EY Employees Social Platform</description>
-
+	<name>Hobartgram</name>
+	<description>Hobartgram – social feed for HWS students</description>
+	
 	<properties>
 		<java.version>21</java.version>
 	</properties>

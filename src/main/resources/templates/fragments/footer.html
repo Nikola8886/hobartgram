@@ -1,25 +1,26 @@
 <footer class="app-footer" th:fragment="footer">
   <div class="container footer-container">
     <div class="footer-logo">
-      <img src="/images/logo.png" alt="Logo" class="logo-img"/>
-      <span>Social Media</span>
+      <span class="footer-mark" aria-hidden="true"></span>
+      <span class="footer-name">Hobartgram</span>
     </div>
 
     <nav class="footer-nav">
-      <a href="/about" class="footer-link">About Us</a>
-      <a href="/help" class="footer-link">Help</a>
-      <a href="/logout" class="footer-link">Log out</a>
+      <a href="/about" class="footer-link">About</a>
+      <a href="/contact" class="footer-link">Contact</a>
+      <button class="button button-outline" id="switchThemeBtn" type="button">Switch Theme</button>
     </nav>
 
     <div class="footer-contact">
-      <p>Contact: </p>
-      <p>Email: <a href="mailto:info@eyserbia">info@eyserbia</a></p>
-      <p>Phone: <a href="tel:+381641234567">+381 64 123 4567</a></p>
+      <p>Email: <a href="mailto:help@hobartgram.app">help@hobartgram.app</a></p>
+      <p>Geneva, NY</p>
     </div>
   </div>
 
   <div class="footer-bottom">
-    <button class="button button-outline" id="switchThemeBtn">Switch Theme</button>
-    <p>&copy; EY Serbia</p>
+    <p>&copy; <span id="year"></span> Hobartgram • Inspired by HWS community</p>
   </div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </footer>
